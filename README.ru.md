@@ -87,4 +87,4 @@ python -m http.server 8000 --bind 127.0.0.1
 
 [MIT](LICENSE). Обложки и музыка принадлежат правообладателям и использованы как иллюстрация сцены.
 
-<sub>Designed by <b>darkwhitezero</b> — 18.01.2026</sub>
+<sub>Designed by <b>darkwhitezero</b> — 13.12.2026</sub>

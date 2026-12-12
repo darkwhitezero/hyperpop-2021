@@ -908,4 +908,15 @@ footer {
     border-top: 1px solid #222;
 }
 
+.credit, .credit a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 0.6rem;
+}
+
+.credit a { min-height: 44px; color: inherit; text-decoration: none; }
+.credit a:hover, .credit a:focus-visible { color: var(--neon-blue); }
+
 .footer-note { font-size: 0.8rem; color: #c4cee6; }

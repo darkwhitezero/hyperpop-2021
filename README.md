@@ -80,4 +80,4 @@ The background grid is `32px`. The recurring motif is the `//` prefix in front o
 
 [MIT](LICENSE). Covers and music belong to their rights holders and are used here to illustrate the scene.
 
-<sub>Designed by <b>darkwhitezero</b>, 18.01.2026</sub>
+<sub>Designed by <b>darkwhitezero</b>, 13.12.2026</sub>
