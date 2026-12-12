@@ -22,6 +22,12 @@ function awardFor(score) {
     return Number.isInteger(score) ? awardNames[score] || null : null;
 }
 
+// Звание описывает одну попытку. Звезду и личный рекорд по-прежнему выдаём с семи.
+function describeResult(score, total) {
+    const title = awardFor(score) || (score < 4 ? 'Новичок' : 'На разогреве');
+    return { title, score, total, missed: total - score };
+}
+
 function createRecord(storage) {
     const key = 'hyperpop2021.quiz.best.v1';
     let best = 0;

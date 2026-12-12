@@ -17,6 +17,18 @@ test('Десять разных треков, обложек и проверяе
     }
 });
 
+test('Звание и число ошибок относятся к текущей попытке', () => {
+    const describe = runInNewContext(read('js/quiz-logic.js') + '\ndescribeResult');
+    const titles = ['Новичок', 'На разогреве', 'В теме', 'На волне', 'Старожил сцены', 'Легенда 2021'];
+    for (let score = 0; score <= 10; score++) {
+        const result = describe(score, 10);
+        assert.equal(result.title, titles[score < 4 ? 0 : score < 7 ? 1 : score - 5]);
+        assert.equal(result.score, score);
+        assert.equal(result.missed, 10 - score);
+        assert.equal(Boolean(awardFor(score)), score >= 7);
+    }
+});
+
 test('Размытие пропорционально времени и не выходит за пределы шкалы', () => {
     const fraction = runInNewContext(read('js/quiz-logic.js') + '\nremainingFraction');
     for (const ms of [15000, 10000, 7500, 5000, 2000, 0]) {

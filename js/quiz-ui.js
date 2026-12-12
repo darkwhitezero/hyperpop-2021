@@ -165,8 +165,9 @@ function showResults() {
     intro.hidden = false;
     quiz.querySelector('#quiz-heading').textContent = `Угадано ${score} из ${questions.length}`;
     const { best, persistent } = resultRecord;
-    const earned = awardFor(score);
-    const lines = [earned ? 'Твоя награда — «' + earned + '».' : 'Для звезды нужно 7 верных ответов.'];
+    const result = describeResult(score, questions.length);
+    const lines = ['Твоё звание — «' + result.title + '».'];
+    if (!awardFor(score)) lines.push('Для звезды нужно 7 верных ответов.');
     if (best) lines.push('Личный рекорд — ' + best + '/10.');
     if (best && !persistent) lines.push('Постоянное хранилище недоступно. Рекорд сохранится до перезагрузки.');
     summary.textContent = lines.join(' ');
