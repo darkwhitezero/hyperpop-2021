@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Montserrat:wght@400;800&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/disc.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -25,6 +26,7 @@
             <a href="#about">О жанре</a>
             <a href="#history">История</a>
             <a href="#artists">Герои</a>
+            <a href="#quiz">Игра</a>
             <a href="#stats">Данные</a>
         </nav>
     </header>
@@ -270,6 +272,39 @@
             </div>
         </section>
 
+        <section id="quiz" class="glass" aria-labelledby="quiz-title">
+            <h2 id="quiz-title">// УГАДАЙ ТРЕК</h2>
+            <div class="quiz-intro">
+                <div class="quiz-art" aria-hidden="true"><span>?</span></div>
+                <div>
+                    <h3 id="quiz-heading">Узнаешь обложку?</h3>
+                    <p id="quiz-summary" aria-live="polite">10 обложек, 4 варианта ответа и 15 секунд на каждый трек.
+                        Выбирай название, пока не закончится время.</p>
+                    <button class="quiz-action" type="button" id="quiz-start">Начать игру</button>
+                    <p class="quiz-note">Чем популярнее трек в подборке по Deezer Rank, тем легче вопрос. Срез от 13 декабря 2026 г.</p>
+                </div>
+            </div>
+            <div class="quiz-board" hidden>
+                <div class="quiz-status">
+                    <span id="question-number"></span>
+                    <span id="score"></span>
+                    <span id="countdown"></span>
+                </div>
+                <progress max="15000" value="15000" aria-label="Оставшееся время"></progress>
+                <div class="quiz-play">
+                    <div class="quiz-picture">
+                        <div class="mystery-cover"></div>
+                        <span id="difficulty"></span>
+                    </div>
+                    <div>
+                        <div class="answers" role="group" aria-label="Выберите название трека"></div>
+                        <p id="feedback" aria-live="polite"></p>
+                        <button class="quiz-action" type="button" id="quiz-next" hidden>Следующий трек</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="stats" class="stats-section">
             <div class="section-head">
                 <h2>// ДАННЫЕ</h2>
@@ -305,6 +340,9 @@
         <p class="footer-note">Источники - в колонке «Данные».</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script defer src="script.js"></script>
+    <script defer src="js/quiz-data.js"></script>
+    <script defer src="js/quiz-logic.js"></script>
+    <script defer src="js/quiz-ui.js"></script>
 </body>
 </html>

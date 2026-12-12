@@ -1,0 +1,133 @@
+const quiz = document.querySelector('#quiz');
+const intro = quiz.querySelector('.quiz-intro');
+const board = quiz.querySelector('.quiz-board');
+const startButton = quiz.querySelector('#quiz-start');
+const nextButton = quiz.querySelector('#quiz-next');
+const answers = quiz.querySelector('.answers');
+const cover = quiz.querySelector('.mystery-cover');
+const feedback = quiz.querySelector('#feedback');
+const countdown = quiz.querySelector('#countdown');
+const timerBar = quiz.querySelector('progress');
+const summary = quiz.querySelector('#quiz-summary');
+const loadedCovers = new Map();
+
+let questions;
+let round;
+let questionIndex;
+let score;
+let timer;
+
+async function loadCover(track) {
+    if (loadedCovers.has(track)) return;
+    const image = new Image();
+    image.src = 'assets/covers/' + track.cover;
+    await image.decode();
+    loadedCovers.set(track, image);
+}
+
+async function startQuiz() {
+    startButton.disabled = true;
+    startButton.textContent = 'Загрузка…';
+    try {
+        // Предзагрузка начинается только по запросу игрока и не отнимает время у вопроса.
+        await Promise.all(quizTracks.map(loadCover));
+    } catch {
+        summary.textContent = 'Не удалось загрузить обложки. Проверьте соединение и попробуйте ещё раз.';
+        startButton.textContent = 'Повторить';
+        startButton.disabled = false;
+        return;
+    }
+
+    questions = createQuestions(quizTracks);
+    questionIndex = 0;
+    score = 0;
+    startButton.disabled = false;
+    intro.hidden = true;
+    board.hidden = false;
+    showQuestion();
+}
+
+function showQuestion() {
+    const question = questions[questionIndex];
+    quiz.querySelector('#question-number').textContent = `Вопрос ${questionIndex + 1} / ${questions.length}`;
+    const difficulty = quiz.querySelector('#difficulty');
+    difficulty.textContent = question.difficulty;
+    difficulty.dataset.level = question.difficulty;
+    quiz.querySelector('#score').textContent = 'Верно · ' + score;
+    feedback.textContent = '';
+    nextButton.hidden = true;
+    cover.classList.remove('revealed');
+    const image = loadedCovers.get(question.track);
+    image.alt = 'Размытая обложка трека';
+    image.draggable = false;
+    cover.replaceChildren(image);
+
+    answers.replaceChildren();
+    question.options.forEach((track, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = track.title;
+        button.dataset.number = '0' + (index + 1);
+        button.addEventListener('click', () => finishRound(track));
+        answers.append(button);
+    });
+
+    quiz.scrollIntoView({ block: 'start', behavior: 'instant' });
+    answers.firstElementChild.focus({ preventScroll: true });
+    round = startRound(question, performance.now());
+    updateTimer();
+    timer = setInterval(updateTimer, 100);
+}
+
+function updateTimer() {
+    // Интервал только обновляет экран. В фоновой вкладке браузер вызывает его реже.
+    const remaining = Math.max(0, round.deadline - performance.now());
+    countdown.textContent = Math.ceil(remaining / 1000) + ' сек.';
+    timerBar.value = remaining;
+    if (remaining === 0) finishRound(null);
+}
+
+function finishRound(choice) {
+    const result = submitAnswer(round, choice, performance.now());
+    if (!result) return;
+
+    clearInterval(timer);
+    if (result.correct) score++;
+    if (result.expired) {
+        countdown.textContent = '0 сек.';
+        timerBar.value = 0;
+    }
+
+    const { track, options } = round.question;
+    cover.classList.add('revealed');
+    cover.firstElementChild.alt = track.artists + ' — ' + track.title;
+    Array.from(answers.children).forEach((button, index) => {
+        button.disabled = true;
+        if (options[index] === track) button.classList.add('correct');
+        if (options[index] === result.choice && !result.correct) button.classList.add('incorrect');
+    });
+
+    const verdict = result.expired ? 'Время вышло.' : result.correct ? 'Верно!' : 'Мимо.';
+    feedback.textContent = verdict + ' ' + track.artists + ' — ' + track.title;
+    quiz.querySelector('#score').textContent = 'Верно · ' + score;
+    nextButton.textContent = questionIndex === questions.length - 1 ? 'Итоги' : 'Следующий трек';
+    nextButton.hidden = false;
+    nextButton.focus({ preventScroll: true });
+}
+
+function showResults() {
+    board.hidden = true;
+    intro.hidden = false;
+    quiz.querySelector('#quiz-heading').textContent = `Угадано ${score} из ${questions.length}`;
+    summary.textContent = 'В новой попытке порядок треков и вариантов изменится.';
+    startButton.textContent = 'Сыграть ещё раз';
+    startButton.focus({ preventScroll: true });
+    quiz.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+startButton.addEventListener('click', startQuiz);
+nextButton.addEventListener('click', () => {
+    questionIndex++;
+    if (questionIndex === questions.length) showResults();
+    else showQuestion();
+});
