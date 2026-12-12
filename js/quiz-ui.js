@@ -2,6 +2,9 @@ const quiz = document.querySelector('#quiz');
 const intro = quiz.querySelector('.quiz-intro');
 const board = quiz.querySelector('.quiz-board');
 const startButton = quiz.querySelector('#quiz-start');
+const shareButton = quiz.querySelector('#quiz-share');
+const shareStatus = quiz.querySelector('#share-status');
+const saveCard = quiz.querySelector('#save-card');
 const nextButton = quiz.querySelector('#quiz-next');
 const answers = quiz.querySelector('.answers');
 const cover = quiz.querySelector('.mystery-cover');
@@ -61,7 +64,39 @@ async function loadCover(track) {
     loadedCovers.set(track, image);
 }
 
+async function downloadResult() {
+    if (shareButton.disabled || shareButton.hidden) return;
+    shareButton.disabled = true;
+    startButton.disabled = true;
+    try {
+        // Для повторной загрузки той же попытки используем уже готовую картинку.
+        if (saveCard.hidden) {
+            shareStatus.textContent = 'Готовлю карточку…';
+            const png = await createResultCard(describeResult(score, questions.length));
+            saveCard.href = URL.createObjectURL(png);
+            saveCard.hidden = false;
+        }
+        shareStatus.textContent = '';
+        const link = document.createElement('a');
+        link.href = saveCard.href;
+        link.download = `hyperpop-2021-result-${score}-of-${questions.length}.png`;
+        if ('download' in link) link.click();
+    } catch {
+        shareStatus.textContent = 'Не удалось скачать карточку. Попробуй ещё раз.';
+    } finally {
+        shareButton.disabled = false;
+        startButton.disabled = false;
+    }
+}
+
 async function startQuiz() {
+    shareButton.hidden = true;
+    shareStatus.textContent = '';
+    if (!saveCard.hidden) {
+        URL.revokeObjectURL(saveCard.href);
+        saveCard.removeAttribute('href');
+        saveCard.hidden = true;
+    }
     startButton.disabled = true;
     startButton.textContent = 'Загрузка…';
     try {
@@ -171,11 +206,13 @@ function showResults() {
     if (best) lines.push('Личный рекорд — ' + best + '/10.');
     if (best && !persistent) lines.push('Постоянное хранилище недоступно. Рекорд сохранится до перезагрузки.');
     summary.textContent = lines.join(' ');
+    shareButton.hidden = false;
     startButton.textContent = 'Сыграть ещё раз';
     startButton.focus({ preventScroll: true });
     quiz.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
+shareButton.addEventListener('click', downloadResult);
 startButton.addEventListener('click', startQuiz);
 nextButton.addEventListener('click', () => {
     questionIndex++;

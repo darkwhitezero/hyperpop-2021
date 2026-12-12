@@ -667,6 +667,11 @@ a.platform:is(:hover, :focus-visible) {
 #quiz button { font: 700 0.95rem var(--font-code); cursor: pointer; }
 #quiz button:disabled { cursor: default; }
 
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+#quiz-share { background: var(--neon-pink); padding-inline: 0.85rem; }
+#quiz-share:enabled:hover { background: #ffacd1; }
+#save-card { color: var(--neon-cyan); text-decoration: underline; }
+
 .quiz-action {
     border: 0;
     border-radius: 999px;

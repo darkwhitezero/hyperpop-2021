@@ -298,7 +298,14 @@
                     <h3 id="quiz-heading">Узнаешь обложку?</h3>
                     <p id="quiz-summary" aria-live="polite">10 обложек, 4 варианта ответа и 15 секунд на каждый трек.
                         Обложка постепенно проясняется. Успей выбрать название до конца отсчёта. За 7 верных ответов и больше получишь звезду в шапке сайта.</p>
-                    <button class="quiz-action" type="button" id="quiz-start">Начать игру</button>
+                    <div class="quiz-actions">
+                        <button class="quiz-action" type="button" id="quiz-start">Начать игру</button>
+                        <button class="quiz-action" type="button" id="quiz-share" hidden>Поделиться результатами</button>
+                    </div>
+                    <p class="quiz-note" role="status">
+                        <span id="share-status"></span>
+                        <a id="save-card" target="_blank" rel="noopener" hidden>Открыть PNG для сохранения вручную</a>
+                    </p>
                     <p class="quiz-note">Чем популярнее трек в подборке по Deezer Rank, тем легче вопрос. Срез от 13 декабря 2026 г.</p>
                 </div>
             </div>
@@ -361,6 +368,7 @@
     <script defer src="script.js"></script>
     <script defer src="js/quiz-data.js"></script>
     <script defer src="js/quiz-logic.js"></script>
+    <script defer src="js/result-card.js"></script>
     <script defer src="js/quiz-ui.js"></script>
 </body>
 </html>
