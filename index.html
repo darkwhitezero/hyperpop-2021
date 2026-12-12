@@ -26,6 +26,33 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Montserrat:wght@400;800&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="icon" href="assets/disc.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        #site-analytics-settings { display: block; margin: .75rem auto 1rem; }
+        #site-analytics-choice[hidden] { display: none; }
+        #site-analytics-choice {
+            box-sizing: border-box;
+            position: fixed; z-index: 10000;
+            inset-inline-end: max(1rem, env(safe-area-inset-right));
+            inset-block-end: max(1rem, env(safe-area-inset-bottom));
+            width: min(24rem, calc(100% - 2rem)); max-height: 65vh; overflow: auto;
+            padding: 1rem; border: 1px solid #596277; border-radius: .75rem;
+            background: #171b24; color: #fff; box-shadow: 0 .4rem 1.5rem #0005;
+            font: .9rem/1.45 system-ui, sans-serif;
+        }
+        #site-analytics-choice p { margin: .4rem 0 .75rem; color: inherit; }
+        #site-analytics-choice .site-analytics-actions {
+            display: flex; flex-wrap: wrap; gap: .5rem;
+        }
+        #site-analytics-choice button, #site-analytics-settings {
+            cursor: pointer; min-height: 2.75rem; padding: .4rem .8rem;
+            border: 1px solid #77839c; border-radius: .4rem;
+            background: #242a37; color: #fff; font: .875rem system-ui, sans-serif;
+        }
+        #site-analytics-choice button:focus-visible, #site-analytics-settings:focus-visible {
+            outline: 2px solid #9deafe; outline-offset: 3px;
+        }
+    </style>
 </head>
 <body id="top">
 
@@ -396,5 +423,111 @@
     <script defer src="js/quiz-logic.js"></script>
     <script defer src="js/result-card.js"></script>
     <script defer src="js/quiz-ui.js"></script>
+
+    <button id="site-analytics-settings" type="button" aria-controls="site-analytics-choice" aria-expanded="false">
+        Настройки статистики
+    </button>
+    <aside id="site-analytics-choice" aria-label="Статистика посещений" hidden>
+        <strong>Статистика посещений</strong>
+        <p>Разрешить Google Analytics считать просмотры и источники переходов? Без согласия счётчик не включится. Выбор можно изменить внизу страницы.</p>
+        <div class="site-analytics-actions">
+            <button type="button" id="site-analytics-no">Отклонить</button>
+            <button type="button" id="site-analytics-yes">Разрешить</button>
+        </div>
+    </aside>
+    <script>
+    (() => {
+        'use strict';
+        const id = 'G-3YT8H4GSPD';
+        const cookiePath = '/hyperpop-2021/';
+        const cookiePrefix = 'hp2021';
+        const key = 'site-analytics-choice:hyperpop-2021:v1';
+        const settings = document.getElementById('site-analytics-settings');
+        const panel = document.getElementById('site-analytics-choice');
+        const reject = document.getElementById('site-analytics-no');
+        const accept = document.getElementById('site-analytics-yes');
+        let choice;
+        let loaded = false;
+        let openedFromSettings = false;
+        try { choice = localStorage.getItem(key); } catch { /* Storage may be blocked. */ }
+
+        const show = (visible) => {
+            panel.hidden = !visible;
+            settings.setAttribute('aria-expanded', String(visible));
+        };
+
+        // Keep only normal campaign labels. Never include a fragment, a form value,
+        // other query parameters, or the referring page's path or query.
+        function locations() {
+            const source = new URL(location.href);
+            const page = new URL(location.origin + location.pathname);
+            for (const name of ['utm_source', 'utm_medium', 'utm_campaign']) {
+                const value = source.searchParams.get(name);
+                if (value && /^[a-z0-9][a-z0-9_.-]{0,62}$/i.test(value)) page.searchParams.set(name, value);
+            }
+            let referrer = '';
+            try {
+                const ref = new URL(document.referrer);
+                if (ref.protocol === 'https:' || ref.protocol === 'http:') referrer = ref.origin + '/';
+            } catch { /* A direct visit has no referrer. */ }
+            return { page_location: page.href, page_referrer: referrer };
+        }
+
+        function enable() {
+            window['ga-disable-' + id] = false;
+            if (loaded) return;
+            loaded = true;
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { window.dataLayer.push(arguments); }
+            gtag('consent', 'default', {
+                analytics_storage: 'denied', ad_storage: 'denied',
+                ad_user_data: 'denied', ad_personalization: 'denied'
+            });
+            gtag('consent', 'update', { analytics_storage: 'granted' });
+            gtag('js', new Date());
+            gtag('config', id, {
+                ...locations(), send_page_view: false, cookie_path: cookiePath,
+                cookie_prefix: cookiePrefix, cookie_domain: 'none',
+                allow_google_signals: false, allow_ad_personalization_signals: false
+            });
+            gtag('event', 'page_view', { ...locations(), send_to: id });
+            const tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+            document.head.appendChild(tag);
+        }
+
+        function disable() {
+            window['ga-disable-' + id] = true;
+            for (const cookie of document.cookie.split(';')) {
+                const name = cookie.trim().split('=')[0];
+                if (name.startsWith(cookiePrefix + '_')) {
+                    document.cookie = name + '=; Max-Age=0; Path=' + cookiePath + '; Secure; SameSite=Lax';
+                }
+            }
+        }
+
+        function save(value) {
+            choice = value;
+            try { localStorage.setItem(key, value); } catch { /* Choice still applies in this page. */ }
+            if (value === 'allow') enable();
+            else disable();
+            show(false);
+            if (openedFromSettings) settings.focus();
+            openedFromSettings = false;
+        }
+
+        settings.addEventListener('click', () => {
+            openedFromSettings = panel.hidden;
+            show(panel.hidden);
+            if (openedFromSettings) reject.focus();
+        });
+        reject.addEventListener('click', () => save('deny'));
+        accept.addEventListener('click', () => save('allow'));
+        if (choice === 'allow') enable();
+        else if (choice === 'deny') disable();
+        else show(true);
+    })();
+    </script>
 </body>
 </html>
