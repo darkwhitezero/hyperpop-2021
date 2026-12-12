@@ -423,29 +423,63 @@ section[id] { scroll-margin-top: 8rem; }
     filter: brightness(0.6);
 }
 
-.play-icon {
+/* С клавиатуры панель открывается при фокусе на любой из ссылок. */
+.platforms {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 0.9rem;
-    font-family: var(--font-code);
-    letter-spacing: 0.3em;
-    padding: 0.6rem 1.2rem;
-    border-radius: 999px;
-    border: 1px solid var(--neon-blue);
-    color: var(--neon-blue);
-    background: rgba(0, 0, 0, 0.6);
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    gap: 0.6rem;
+    padding: 5%;
+    background: rgba(4, 8, 24, 0.48);
     opacity: 0;
-    transition: 0.3s;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    transition: opacity 0.2s;
 }
 
-.artist-card:hover .play-icon {
-    opacity: 1;
+.artist-card:hover .platforms, .platforms:focus-within { opacity: 1; }
+
+.spotify { --brand: #1db954; }
+.vk { --brand: #0077ff; }
+.yandex { --brand: #ffcc00; }
+.youtube { --brand: #ff0033; }
+
+.platform {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 46px;
+    padding: 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--neon-blue);
+    background: rgba(6, 10, 24, 0.93);
+    color: var(--neon-cyan);
+    font: 700 0.8rem var(--font-code);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+a.platform:is(:hover, :focus-visible) {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #000;
+}
+
+/* На сенсорном экране кнопки находятся под обложкой и не закрывают её. */
+@media (hover: none), (pointer: coarse), (max-width: 768px) {
+    .cover-wrapper { aspect-ratio: auto; }
+    .album-cover { height: auto; aspect-ratio: 1; }
+    .platforms {
+        position: static;
+        opacity: 1;
+        background: none;
+        padding: 0.8rem 0 0;
+    }
+    .artist-card:hover .album-cover { transform: none; filter: none; }
+    .platform { border-radius: 18px; }
+    a.platform { border-color: var(--brand); }
 }
 
 .tags span {

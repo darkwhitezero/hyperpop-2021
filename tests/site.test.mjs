@@ -18,6 +18,20 @@ test('Шесть карточек и все локальные ресурсы д
     }
 });
 
+test('Четыре площадки в каждой карточке, ссылка Spotify совпадает со счётчиком', () => {
+    const cards = html.split('<div class="artist-card glass">').slice(1);
+    cards.forEach(card => {
+        const panel = card.split('<div class="info">')[0];
+        const id = card.match(/data-spotify-track-id="(.*?)"/)[1];
+        assert.ok(panel.includes('https://open.spotify.com/track/' + id + '"'));
+        for (const service of ['spotify', 'vk', 'yandex', 'youtube']) {
+            const buttons = panel.split('class="platform ' + service + '"');
+            assert.equal(buttons.length, 2);
+            assert.match(buttons[1].split('>')[0], /href="https:/);
+        }
+    });
+});
+
 test('Каждому треку из конфигурации соответствует счётчик Spotify', () => {
     assert.equal(new Set(config.map(item => item.trackId)).size, 6);
     for (const { trackId } of config) {
