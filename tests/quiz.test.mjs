@@ -17,6 +17,15 @@ test('Десять разных треков, обложек и проверяе
     }
 });
 
+test('Размытие пропорционально времени и не выходит за пределы шкалы', () => {
+    const fraction = runInNewContext(read('js/quiz-logic.js') + '\nremainingFraction');
+    for (const ms of [15000, 10000, 7500, 5000, 2000, 0]) {
+        assert.equal(fraction(ms), ms / 15000);
+    }
+    assert.equal(fraction(-20), 0);
+    assert.equal(fraction(16000), 1);
+});
+
 const { createRecord, awardFor } =
     runInNewContext(read('js/quiz-logic.js') + '\n({createRecord, awardFor})');
 

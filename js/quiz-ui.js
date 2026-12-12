@@ -93,6 +93,7 @@ function showQuestion() {
     feedback.textContent = '';
     nextButton.hidden = true;
     cover.classList.remove('revealed');
+    cover.style.setProperty('--remaining', '1');
     const image = loadedCovers.get(question.track);
     image.alt = 'Размытая обложка трека';
     image.draggable = false;
@@ -120,6 +121,8 @@ function updateTimer() {
     const remaining = Math.max(0, round.deadline - performance.now());
     countdown.textContent = Math.ceil(remaining / 1000) + ' сек.';
     timerBar.value = remaining;
+    // Одна шкала времени управляет и полосой, и подсказкой на обложке.
+    cover.style.setProperty('--remaining', remainingFraction(remaining));
     if (remaining === 0) finishRound(null);
 }
 

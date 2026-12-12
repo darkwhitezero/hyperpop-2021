@@ -695,14 +695,19 @@ a.platform:is(:hover, :focus-visible) {
 .mystery-cover img {
     width: 100%;
     display: block;
-    transform: scale(1.2);
-    filter: blur(clamp(7px, 1vw, 12px));
+    transform: scale(calc(1 + 0.2 * var(--remaining, 1)));
+    filter: blur(calc(clamp(7px, 1vw, 12px) * var(--remaining, 1)));
 }
 
 .mystery-cover.revealed img { filter: none; transform: none; }
 
 @media (prefers-reduced-motion: no-preference) {
+    .mystery-cover img { transition: filter 0.1s linear, transform 0.1s linear; }
     .mystery-cover.revealed img { transition: filter 0.35s, transform 0.35s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mystery-cover img { transform: none; }
 }
 
 #difficulty {

@@ -69,6 +69,10 @@ function startRound(question, now) {
     return { question, deadline: now + questionDuration, result: null };
 }
 
+function remainingFraction(remaining) {
+    return Math.max(0, Math.min(1, remaining / questionDuration));
+}
+
 function submitAnswer(round, choice, now) {
     // Таймер и нажатие могут попасть в одну очередь событий. Засчитываем только первое.
     if (round.result) return null;
