@@ -12,9 +12,9 @@
 </head>
 <body id="top">
 
-    <div class="video-bg">
-        <video id="bg-video" autoplay muted loop playsinline>
-            <source src="assets/background.mp4" type="video/mp4">
+    <div class="video-bg" aria-hidden="true">
+        <video id="bg-video" poster="assets/poster.webp" preload="none" autoplay muted loop playsinline>
+            <source src="assets/background.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
         </video>
         <div class="overlay"></div>
     </div>
