@@ -15,7 +15,43 @@ let questions;
 let round;
 let questionIndex;
 let score;
+let resultRecord;
 let timer;
+
+const record = createRecord({
+    // Само обращение к window.localStorage тоже может вызвать исключение.
+    getItem: key => window.localStorage.getItem(key),
+    setItem: (key, value) => window.localStorage.setItem(key, value),
+});
+const award = document.querySelector('#award');
+const badge = document.querySelector('#award-button');
+const tip = document.querySelector('#award-tip');
+
+function displayAward(best) {
+    if (!awardFor(best)) return;
+    award.hidden = false;
+    award.dataset.score = best;
+    tip.textContent = awardFor(best) + ' · ' + best + '/10';
+    badge.setAttribute('aria-label', 'Достижение «' + awardFor(best) + '», рекорд ' + best + ' из 10');
+}
+
+function toggleTip(visible) {
+    tip.hidden = !visible;
+    badge.setAttribute('aria-expanded', String(visible));
+}
+
+award.addEventListener('mouseenter', () => toggleTip(true));
+award.addEventListener('mouseleave', () => toggleTip(false));
+badge.addEventListener('focus', () => toggleTip(true));
+badge.addEventListener('blur', () => toggleTip(false));
+badge.addEventListener('click', () => toggleTip(true));
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') toggleTip(false);
+});
+document.addEventListener('pointerdown', event => {
+    if (!award.contains(event.target)) toggleTip(false);
+});
+displayAward(record.readBest());
 
 async function loadCover(track) {
     if (loadedCovers.has(track)) return;
@@ -110,7 +146,13 @@ function finishRound(choice) {
     const verdict = result.expired ? 'Время вышло.' : result.correct ? 'Верно!' : 'Мимо.';
     feedback.textContent = verdict + ' ' + track.artists + ' — ' + track.title;
     quiz.querySelector('#score').textContent = 'Верно · ' + score;
-    nextButton.textContent = questionIndex === questions.length - 1 ? 'Итоги' : 'Следующий трек';
+    const isLast = questionIndex === questions.length - 1;
+    // Награда уже заработана, даже если игрок закроет страницу до нажатия «Итоги».
+    if (isLast) {
+        resultRecord = record.save(score);
+        displayAward(resultRecord.best);
+    }
+    nextButton.textContent = isLast ? 'Итоги' : 'Следующий трек';
     nextButton.hidden = false;
     nextButton.focus({ preventScroll: true });
 }
@@ -119,7 +161,12 @@ function showResults() {
     board.hidden = true;
     intro.hidden = false;
     quiz.querySelector('#quiz-heading').textContent = `Угадано ${score} из ${questions.length}`;
-    summary.textContent = 'В новой попытке порядок треков и вариантов изменится.';
+    const { best, persistent } = resultRecord;
+    const earned = awardFor(score);
+    const lines = [earned ? 'Твоя награда — «' + earned + '».' : 'Для звезды нужно 7 верных ответов.'];
+    if (best) lines.push('Личный рекорд — ' + best + '/10.');
+    if (best && !persistent) lines.push('Постоянное хранилище недоступно. Рекорд сохранится до перезагрузки.');
+    summary.textContent = lines.join(' ');
     startButton.textContent = 'Сыграть ещё раз';
     startButton.focus({ preventScroll: true });
     quiz.scrollIntoView({ block: 'start', behavior: 'instant' });

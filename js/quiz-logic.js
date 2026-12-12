@@ -11,6 +11,49 @@ function shuffle(items, random = Math.random) {
     return copy;
 }
 
+const awardNames = {
+    7: 'В теме',
+    8: 'На волне',
+    9: 'Старожил сцены',
+    10: 'Легенда 2021',
+};
+
+function awardFor(score) {
+    return Number.isInteger(score) ? awardNames[score] || null : null;
+}
+
+function createRecord(storage) {
+    const key = 'hyperpop2021.quiz.best.v1';
+    let best = 0;
+    let persistent = true;
+
+    function readBest() {
+        try {
+            const saved = Number(storage.getItem(key));
+            if (awardFor(saved)) best = Math.max(best, saved);
+        } catch {
+            // В приватном режиме доступ к хранилищу может быть заблокирован.
+            persistent = false;
+        }
+        return best;
+    }
+
+    function save(score) {
+        readBest();
+        if (awardFor(score) && score > best) {
+            best = score;
+            try {
+                storage.setItem(key, String(best));
+            } catch {
+                persistent = false;
+            }
+        }
+        return { best, persistent };
+    }
+
+    return { readBest, save };
+}
+
 function createQuestions(tracks) {
     const byPopularity = [...tracks].sort((a, b) => b.rank - a.rank);
     return shuffle(tracks).map(track => {

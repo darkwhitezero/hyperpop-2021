@@ -17,6 +17,39 @@ test('Десять разных треков, обложек и проверяе
     }
 });
 
+const { createRecord, awardFor } =
+    runInNewContext(read('js/quiz-logic.js') + '\n({createRecord, awardFor})');
+
+test('Достижения начинаются с семи, максимум сохраняется между попытками', () => {
+    const values = new Map();
+    const storage = {
+        getItem: key => values.get(key),
+        setItem: (key, value) => values.set(key, value),
+    };
+    const record = createRecord(storage);
+    record.save(6);
+    assert.equal(values.size, 0);
+    assert.equal(awardFor(6), null);
+    const names = ['В теме', 'На волне', 'Старожил сцены', 'Легенда 2021'];
+    for (const [index, name] of names.entries()) {
+        const score = index + 7;
+        assert.equal(awardFor(score), name);
+        assert.equal(record.save(score).best, score);
+        assert.equal(createRecord(storage).readBest(), score);
+    }
+    assert.equal(record.save(7).best, 10);
+    assert.equal(values.get('hyperpop2021.quiz.best.v1'), '10');
+    values.set('hyperpop2021.quiz.best.v1', '999');
+    assert.equal(createRecord(storage).readBest(), 0);
+});
+
+test('Отказ в доступе к хранилищу оставляет награду в памяти', () => {
+    const unavailable = () => { throw new Error('Storage disabled'); };
+    const record = createRecord({ getItem: unavailable, setItem: unavailable });
+    assert.equal(record.save(9).persistent, false);
+    assert.equal(record.save(8).best, 9);
+});
+
 const { shuffle, createQuestions, startRound, submitAnswer } =
     runInNewContext(read('js/quiz-logic.js') + '\n({shuffle, createQuestions, startRound, submitAnswer})');
 

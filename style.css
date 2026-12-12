@@ -198,6 +198,44 @@ nav a:focus-visible,
     outline-offset: 4px;
 }
 
+.brand { display: flex; align-items: center; gap: 0.6rem; }
+.award { position: relative; }
+#award-button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-dark);
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+}
+
+.award-star { fill: #efa167; }
+.award[data-score="8"] .award-star { fill: #d7e4f2; }
+.award[data-score="9"] .award-star { fill: #ffd550; }
+.award[data-score="10"] .award-star { fill: url(#holo); }
+.award[data-score="10"] svg { filter: drop-shadow(0 0 5px #ff8be775); }
+
+#award-tip {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: max-content;
+    padding: 0.65rem 1rem;
+    color: white;
+    background: var(--bg-dark);
+    font: 0.85rem var(--font-code);
+    border: 1px solid var(--neon-blue);
+    border-radius: 10px;
+}
+
+@media (min-width: 769px) and (max-width: 1050px) {
+    .logo { font-size: 1.05rem; }
+    nav { gap: 0.65rem; }
+    nav a { font-size: 0.75rem; }
+}
+
 main {
     position: relative;
     z-index: 1;
