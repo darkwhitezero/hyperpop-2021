@@ -486,11 +486,10 @@
             gtag('consent', 'update', { analytics_storage: 'granted' });
             gtag('js', new Date());
             gtag('config', id, {
-                ...locations(), send_page_view: false, cookie_path: cookiePath,
+                ...locations(), cookie_path: cookiePath,
                 cookie_prefix: cookiePrefix, cookie_domain: 'none',
                 allow_google_signals: false, allow_ad_personalization_signals: false
             });
-            gtag('event', 'page_view', { ...locations(), send_to: id });
             const tag = document.createElement('script');
             tag.async = true;
             tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
