@@ -34,6 +34,7 @@ async function getAccessToken() {
     return tokenResponse.accessToken;
 }
 
+// Вложенность ответа может меняться. Ищем объект с точным URI запрошенного трека.
 function findRequestedTrack(value, expectedUri) {
     if (!value || typeof value !== 'object') return null;
 
@@ -99,7 +100,7 @@ async function main() {
         throw new Error('scripts/tracks-config.json contains duplicate trackId values');
     }
 
-    // Do not overwrite published counts when Spotify cannot issue an access token.
+    // Записываем файл только после получения всех треков, чтобы сохранить последний полный набор.
     const accessToken = await getAccessToken();
     const tracks = {};
     const failures = [];

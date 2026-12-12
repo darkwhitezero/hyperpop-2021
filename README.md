@@ -1,137 +1,90 @@
 <p align="center">
-  <img src="./assets/readme/hero-en.svg" width="100%"
-       alt="hyperpop-2021: a one-page visual snapshot of Russian hyperpop in 2021, with a list of releases and their Spotify play counts">
+  <img src="assets/readme/hero-en.svg" width="100%" alt="HYPERPOP-2021 — name the track from its cover">
 </p>
 
 <p align="center">
   <b>English</b> · <a href="README.ru.md">Русский</a>
-  <br>
-  <a href="https://darkwhitezero.github.io/hyperpop-2021/"><b>Open the live site →</b></a>
 </p>
-
-A static page that explains, in one scroll, what Russian hyperpop sounded and looked like in 2021:
-six releases from that season, the falling-apart aesthetic and overloaded sound, and a play count next to every cover.
-
-Some context if the scene is new to you: around 2020 and 2021 a wave of young Russian artists picked up hyperpop
-(pitched-up, heavily Auto-Tuned vocals over blown-out, glitchy production) and crossed it with emo-pop and anime references.
-It spread mostly online, and some of these tracks went on to tens of millions of Spotify plays.
-The six artists here are LXNER, RIZZA, QUIIZZZMEOW, SQWORE, TREEPSIDE and 17 SEVENTEEN.
-The lyrics and the site are in Russian, but the mood comes through without a translation.
-
-There are no frameworks, no build step and no dependencies: just `index.html`, `style.css` and `script.js`.
-
-## // HEROES
-
-Six releases that capture the message and the pace of the season. Each card has a cover, tags, a short write-up
-and a play count, and clicking the cover opens the track in Spotify.
-
 <p align="center">
-  <img src="./assets/readme/site-releases.webp" width="100%"
-       alt="A grid of six release cards with covers, tags and play counters">
+  <a href="https://darkwhitezero.github.io/hyperpop-2021/"><b>Open the site ↗</b></a>　·　<a href="https://darkwhitezero.github.io/hyperpop-2021/#quiz"><b>Play the quiz ↗</b></a>
 </p>
 
-| Artist | Release | Tags | Spotify plays |
-| --- | --- | --- | ---: |
-| LXNER feat. WENARO | [Лёд](https://open.spotify.com/track/7CMV5bdIXxN4SB0W6wzHDW) *(Ice)* | `#hyperpop` `#electropop` | 41,817,402 |
-| RIZZA | [Плачь](https://open.spotify.com/track/3yCKABoZU3FVFuyVBc5VlM) *(Cry)* | `#emopop` `#hyperpop` | 35,931,065 |
-| QUIIZZZMEOW | [Aomine Daiki](https://open.spotify.com/track/37yN0KkJCQ1d9vlxEjbBlX) | `#animecore` `#hyperpop` | 29,993,577 |
-| SQWORE | [Eve](https://open.spotify.com/album/2NGJydCluoYwOcMIMgaHYC)¹ | `#hyperpop` `#emohyperpop` | 17,886,387 |
-| TREEPSIDE | [USB (17 SEVENTEEN Remix)](https://open.spotify.com/track/2feVO08HAtBx0zBqlyOGGO) | `#remix` `#hyperpop` | 6,425,083 |
-| 17 SEVENTEEN | [Две тысячи семнадцатый](https://open.spotify.com/album/3fqHBhY9PAiGj9gGuxPDRo)¹ *(Two Thousand Seventeen)* | `#hyperpop` `#glitchpop` | 5,960,671 |
+I turned the Russian hyperpop I listened to in 2021 into a game. Can you name ten tracks from their blurry covers? Each second brings the artwork into focus. The site and quiz are in Russian.
 
-Counts as of October 19, 2026, taken from [`assets/data/playcounts.json`](assets/data/playcounts.json).
-A GitHub Actions job refreshes that file once a day, so the [live site](https://darkwhitezero.github.io/hyperpop-2021/)
-shows the latest numbers.
+![The first question with a timer, difficulty label and four choices](assets/readme/site-quiz.webp)
 
-<sub>¹ For the two album cards the site shows the plays of one track: "Звезда упала" for SQWORE and "Сердце" for 17 SEVENTEEN.</sub>
+Select **«Поделиться результатами»** to download a 1080 × 600 PNG with the title and score you earned on this run. Send it to a friend so they can scan the QR code and try to beat you.
 
-## // DATA
+![A downloadable scorecard for nine correct answers, earning the Scene Veteran title](assets/readme/result-9.png)
 
-A small summary of the selection. Fallback values are hard-coded in the markup (`data-count`). On load, `script.js`
-fetches `assets/data/playcounts.json`, recalculates the total and the average, and counts them up with an animation
-once the block scrolls into view.
+## History and music
 
-<p align="center">
-  <img src="./assets/readme/site-stats.webp" width="100%"
-       alt="The Data block on the site: number of artists, total streams and average per release">
-</p>
+[How hyperpop reached Russia](https://darkwhitezero.github.io/hyperpop-2021/#history) traces a path from PC Music and 100 gecs to anime edits and emo rap. Each part of the timeline links to its sources.
 
-| Artists in the selection | Total streams | Average per release |
-| ---: | ---: | ---: |
-| 6 | 138,014,185 | 23,002,364 |
+Explore [six releases](https://darkwhitezero.github.io/hyperpop-2021/#artists). Hover over a cover or press Tab to choose Spotify, VK Music, Yandex Music or YouTube Music. On mobile the links are always visible. I chose «Звезда упала» for Eve and «Сердце» for «Две тысячи семнадцатый». Playback depends on your region and account.
 
-<sub>As of October 19, 2026.</sub>
+<details>
+<summary>Home page, releases and Spotify play counts</summary>
 
-The cards and numbers come from [Spotify](https://open.spotify.com/). Counts on the site and in the app may differ.
+![The opening screen with the Digital Feelings headline](assets/readme/site-hero.webp)
+![Six release cards with music platform links](assets/readme/site-releases.webp)
+![Total and average Spotify play counts](assets/readme/site-stats.webp)
 
-## // RUN IT
+</details>
 
-There is nothing to build. Clone the repo and open `index.html` in a browser:
+## How to play
 
-```bash
-git clone https://github.com/darkwhitezero/hyperpop-2021.git
-```
+Every run shuffles ten questions and four choices per question. You have **15 seconds** to answer. When you choose a title or time runs out, the game reveals the cover, track name and artists.
 
-If the background video doesn't start on its own (Chrome's autoplay rules), run
-a local server and go to `http://localhost:8000`:
-
-```bash
-python -m http.server 8000
-```
-
-## // HOW IT WORKS
-
-```text
-hyperpop-2021/
-├── index.html      # all the markup: hero, release cards, data block
-├── style.css       # tokens, glass components, glitch and animations
-├── script.js       # IntersectionObserver counters + card parallax
-├── assets/         # release covers, background video and data/playcounts.json
-├── scripts/        # update-playcounts.mjs and its track list
-└── .github/        # the workflow that refreshes play counts daily
-```
-
-<p align="center">
-  <img src="./assets/readme/site-hero.webp" width="100%"
-       alt="The first screen of the site: a CRT-styled background video, the glitching headline «Цифровые чувства» (Digital feelings) and a «Погрузиться» button">
-</p>
-
-What keeps the page from feeling flat:
-
-- The background video runs through `grayscale(60%) contrast(115%)` with a scanline overlay on top, for a CRT look.
-- The headline glitches on `:hover` by shifting a pink and a blue text shadow apart.
-- The cards are frosted glass: `backdrop-filter: blur(12px)` over a translucent dark-blue layer.
-- `IntersectionObserver` starts a `requestAnimationFrame` count-up once a counter is 50% visible.
-- Cards tilt toward the cursor by up to 5° using `perspective` with `rotateX/rotateY`.
-- The ticker and the gradient logo are endless CSS animations, with no JS involved.
-
-On screens up to `768px` wide the grid collapses into one column. Every link and button has a `focus-visible` style.
-With `prefers-reduced-motion: reduce` the animations are switched off and the counters show their final values right away.
-
-> [!NOTE]
-> `assets/background.mp4` is about 49 MB, so the clone is on the heavy side.
-
-## // DESIGN SYSTEM
-
-The tokens live in `:root` inside [`style.css`](style.css).
-
-| Role | Token | Value |
+| Correct | Title | Star |
 | --- | --- | --- |
-| Page background | `--bg-dark` | `#0a0f1f` |
-| Accent / links | `--neon-blue` | `#5bb9ff` |
-| Accent / section headings | `--neon-pink` | `#ff6aa7` |
-| Light accent | `--neon-cyan` | `#9ad9ff` |
-| Glass | `--glass-bg` | `rgba(12, 18, 34, 0.7)` |
-| Glass border | `--glass-border` | `rgba(255, 255, 255, 0.12)` |
-| Display font | `--font-display` | Unbounded 700/900, italic uppercase |
-| Body font | `--font-main` | Montserrat 400/800 |
-| Technical font | `--font-code` | JetBrains Mono, `letter-spacing: 0.12–0.2em` |
+| 0–3 | Rookie | — |
+| 4–6 | Warming up | — |
+| 7 | In the know | Bronze |
+| 8 | Riding the wave | Silver |
+| 9 | Scene veteran | Gold |
+| 10 | Legend of 2021 | [Holographic](assets/readme/result-10.png) |
 
-Radii: `16px` for glass blocks, `8px` for covers, `999px` for pills and buttons, `4–6px` for tags.
-The background grid is `32px`. The recurring motif is the `//` prefix in front of section headings.
+Your best star stays in this browser’s `localStorage`. Hover, focus or tap the star in the header to see your record. Press Escape to dismiss the tooltip.
 
-## // LICENSE
+## Run locally
 
-[MIT](LICENSE). Covers and music belong to their rights holders and are used here to illustrate the scene.
+HTML, CSS and JavaScript with no build step or dependencies. Canvas draws the card in your browser. Reduced motion replaces the background video with a still poster. The video went from 49.2 to 22.76 MB.
 
-<sub>Designed by <b>darkwhitezero</b>, 18.01.2026</sub>
+Open `index.html` to use the counts saved in the HTML. To load updated data and test persistent awards, run a local server from the project directory and visit [localhost:8000](http://localhost:8000/).
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Run `node --test` with Node.js 20 or newer to check the project.
+
+## Sources and license
+
+GitHub Actions checks Spotify play counts for six tracks daily. The date on the page refers to the [last complete snapshot](assets/data/playcounts.json).
+
+<details>
+<summary>Artwork and quiz difficulty</summary>
+
+Track names link to releases on Apple Music. The numbers link to Deezer track records. «Рядом» comes from MOONCHILD and «Девочка-аниме» uses the REVENGE cover. The nightcore version appears on the internet l0ve single.
+
+[Deezer Rank](https://beets.readthedocs.io/en/v2.1.0/plugins/deezer.html) measures relative popularity. The [catalog](js/quiz-data.js) uses a snapshot from 13 December 2026. It cannot tell us how often people listened in 2021. Ranked from highest to lowest, the first three tracks are easy, the next four medium and the last three hard.
+
+| Track · Apple Music | Deezer Rank |
+| --- | ---: |
+| [hyperpop luv](https://music.apple.com/us/album/hyperpop-luv/1889111902?i=1889111904) | [67161](https://api.deezer.com/track/3929113961) |
+| [internet l0ve nightcore](https://music.apple.com/us/album/internet-l0ve-nightcore/1581388388?i=1581388415) | [40992](https://api.deezer.com/track/1465767202) |
+| [memories remain](https://music.apple.com/us/album/memories-remain/1833561062?i=1833561065) | [18735](https://api.deezer.com/track/3510777341) |
+| [psiblades](https://music.apple.com/us/album/psiblades/1587901668?i=1587901670) | [164050](https://api.deezer.com/track/1509422502) |
+| [untitled](https://music.apple.com/us/album/untitled-single/1569176191) | [139500](https://api.deezer.com/track/1383937882) |
+| [Девочка-аниме](https://music.apple.com/us/album/%D0%B4%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B0-%D0%B0%D0%BD%D0%B8%D0%BC%D0%B5/1594888284?i=1594888285) | [99276](https://api.deezer.com/track/1555902892) |
+| [Жвачка](https://music.apple.com/us/album/%D0%B6%D0%B2%D0%B0%D1%87%D0%BA%D0%B0/1680696158?i=1680696417) | [9568](https://api.deezer.com/track/2222563337) |
+| [Конфетка](https://music.apple.com/us/album/%D0%BA%D0%BE%D0%BD%D1%84%D0%B5%D1%82%D0%BA%D0%B0/1680695064?i=1680695282) | [39574](https://api.deezer.com/track/2222562447) |
+| [Рядом](https://music.apple.com/us/album/%D1%80%D1%8F%D0%B4%D0%BE%D0%BC-feat-17-seventeen-hariki/1821329483?i=1821329488) | [2229](https://api.deezer.com/track/1421624392) |
+| [Холодное оружие](https://music.apple.com/us/album/%D1%85%D0%BE%D0%BB%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5-%D0%BE%D1%80%D1%83%D0%B6%D0%B8%D0%B5-single/1657187942) | [131587](https://api.deezer.com/track/2036010127) |
+
+</details>
+
+Code is available under the [MIT license](LICENSE). Music and artwork belong to their respective rights holders. The GitHub mark comes from [Octicons](https://github.com/primer/octicons).
+
+<sub>Designed by <b>darkwhitezero</b> // 13.12.2026</sub>

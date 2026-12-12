@@ -1,140 +1,92 @@
-document.addEventListener('DOMContentLoaded', async () => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const numberFormat = new Intl.NumberFormat('ru-RU');
 
-    // 1. Анимация счетчиков
-    const countTargets = document.querySelectorAll('.count-up');
-    const streamCounters = document.querySelectorAll('.count-up[data-spotify-track-id], .count-up[data-spotify-track-name]');
-    const numberFormatter = new Intl.NumberFormat('ru-RU');
+function showNumber(element, value) {
+    element.textContent = (element.dataset.prefix || '') + numberFormat.format(value);
+}
 
-    const setCounterValue = (el, value) => {
-        const prefix = el.dataset.prefix || '';
-        const suffix = el.dataset.suffix || '';
-        el.textContent = `${prefix}${numberFormatter.format(value)}${suffix}`;
-    };
+async function loadPlaycounts(counters) {
+    // При открытии файла напрямую браузер может запретить fetch. Числа уже есть в HTML.
+    if (window.location?.protocol === 'file:') return;
 
-    // The published data is optional: when it is missing or unavailable, the
-    // existing data-count values remain the source for the counters below.
     try {
         const response = await fetch('assets/data/playcounts.json', { cache: 'no-cache' });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
 
-        const playcountData = await response.json();
-        const tracks = playcountData?.tracks;
-        if (tracks && typeof tracks === 'object') {
-            const byName = new Map();
-            Object.values(tracks).forEach((track) => {
-                if (typeof track?.name === 'string' && Number.isFinite(Number(track.playcount))) {
-                    const normalizedName = track.name.trim().toLocaleLowerCase('ru-RU');
-                    if (!byName.has(normalizedName)) byName.set(normalizedName, track);
-                }
-            });
+        const { tracks, updatedAt } = await response.json();
+        const date = new Date(updatedAt);
+        const counts = counters.map(counter => tracks?.[counter.dataset.spotifyTrackId]?.playcount);
 
-            let updatedStreamCount = 0;
-            streamCounters.forEach((counter) => {
-                const track = counter.dataset.spotifyTrackId
-                    ? tracks[counter.dataset.spotifyTrackId]
-                    : byName.get(counter.dataset.spotifyTrackName.trim().toLocaleLowerCase('ru-RU'));
-                const playcount = Number(track?.playcount);
-                if (Number.isSafeInteger(playcount) && playcount >= 0) {
-                    counter.dataset.count = String(playcount);
-                    updatedStreamCount += 1;
-                }
-            });
+        // Применяем весь набор сразу, чтобы не смешать данные за разные даты.
+        if (!updatedAt || !Number.isFinite(date.getTime()) ||
+            !counts.every(value => Number.isSafeInteger(value) && value >= 0)) return;
 
-            const streamCounts = Array.from(streamCounters, (counter) => Number(counter.dataset.count));
-            if (updatedStreamCount === streamCounters.length && streamCounts.length > 0 && streamCounts.every(Number.isSafeInteger)) {
-                const totalStreams = streamCounts.reduce((total, count) => total + count, 0);
-                const averageStreams = Math.round(totalStreams / streamCounts.length);
-                const totalCounter = document.querySelector('[data-stat="total-streams"]');
-                const averageCounter = document.querySelector('[data-stat="average-per-release"]');
-
-                if (totalCounter && averageCounter) {
-                    totalCounter.dataset.count = String(totalStreams);
-                    averageCounter.dataset.count = String(averageStreams);
-                }
-            }
-
-            const updatedAt = new Date(playcountData.updatedAt);
-            const updatedLabel = document.querySelector('#streams-updated');
-            if (updatedLabel && Number.isFinite(updatedAt.getTime())) {
-                const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
-                    dateStyle: 'medium',
-                    timeStyle: 'short',
-                });
-                updatedLabel.textContent = `Обновлено: ${dateFormatter.format(updatedAt)}`;
-            }
-        }
-    } catch (error) {
-        console.warn('Spotify playcounts are unavailable; using the page defaults.', error);
-    }
-
-    const animateValue = (el, start, end, duration) => {
-        let startTimestamp = null;
-        const step = (timestamp) => {
-            if (!startTimestamp) startTimestamp = timestamp;
-            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-            const value = Math.floor(progress * (end - start) + start);
-            setCounterValue(el, value);
-
-            if (progress < 1) {
-                window.requestAnimationFrame(step);
-            }
-        };
-        window.requestAnimationFrame(step);
-    };
-
-    if (countTargets.length) {
-        if (reduceMotion) {
-            countTargets.forEach((el) => {
-                const endValue = parseInt(el.dataset.count, 10);
-                if (!Number.isNaN(endValue)) {
-                    setCounterValue(el, endValue);
-                }
-            });
-        } else {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const target = entry.target;
-                        const endValue = parseInt(target.getAttribute('data-count'), 10);
-                        if (!Number.isNaN(endValue)) {
-                            animateValue(target, 0, endValue, 2000);
-                        }
-                        observer.unobserve(target);
-                    }
-                });
-            }, { threshold: 0.5 });
-
-            countTargets.forEach(counter => {
-                observer.observe(counter);
-            });
-        }
-    }
-
-    // 2. Параллакс эффект для карточек при движении мыши
-    if (!reduceMotion) {
-        const cards = document.querySelectorAll('.artist-card');
-
-        cards.forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                // Вычисляем центр
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-
-                // Угол поворота
-                const rotateX = ((y - centerY) / centerY) * -5; // максимум 5 градусов
-                const rotateY = ((x - centerX) / centerX) * 5;
-
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
-            });
+        counters.forEach((counter, index) => {
+            counter.dataset.count = String(counts[index]);
         });
+        const formattedDate = date.toLocaleString('ru-RU', { dateStyle: 'medium', timeStyle: 'short' });
+        document.querySelector('#streams-updated').textContent = 'Обновлено: ' + formattedDate;
+    } catch (error) {
+        console.warn('Используем сохранённые значения Spotify.', error);
     }
+}
+
+function updateTotals(counters) {
+    const total = counters.reduce((sum, counter) => sum + Number(counter.dataset.count), 0);
+    document.querySelector('[data-stat="total-streams"]').dataset.count = String(total);
+    document.querySelector('[data-stat="average-per-release"]').dataset.count =
+        String(Math.round(total / counters.length));
+}
+
+function animateCounter(element) {
+    const end = Number(element.dataset.count);
+    const start = performance.now();
+    const duration = 2000;
+
+    function frame(now) {
+        const progress = Math.max(0, Math.min((now - start) / duration, 1));
+        showNumber(element, Math.floor(end * progress));
+        if (progress < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+}
+
+function showCounters(reduceMotion) {
+    const elements = document.querySelectorAll('.count-up');
+    if (reduceMotion || !window.IntersectionObserver) {
+        elements.forEach(element => showNumber(element, Number(element.dataset.count)));
+        return;
+    }
+
+    // Запускаем анимацию один раз, когда видно хотя бы половину счётчика.
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (entry.intersectionRatio < 0.5) continue;
+            observer.unobserve(entry.target);
+            animateCounter(entry.target);
+        }
+    }, { threshold: 0.5 });
+    elements.forEach(element => observer.observe(element));
+}
+
+function enableCardTilt() {
+    for (const card of document.querySelectorAll('.artist-card')) {
+        card.addEventListener('mousemove', event => {
+            const rect = card.getBoundingClientRect();
+            // Координаты относительно центра карточки дают наклон от −5° до +5°.
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(1000px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg) scale(1.02)`;
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && window.matchMedia('(hover: hover)').matches) enableCardTilt();
+
+    const counters = Array.from(document.querySelectorAll('[data-spotify-track-id]'));
+    await loadPlaycounts(counters);
+    updateTotals(counters);
+    showCounters(reduceMotion);
 });

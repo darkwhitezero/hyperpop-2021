@@ -1,133 +1,90 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%"
-       alt="hyperpop-2021 — одностраничный визуальный срез русского гиперпопа 2021 года и список релизов с числом прослушиваний в Spotify">
+  <img src="assets/readme/hero.svg" width="100%" alt="HYPERPOP-2021 — угадай трек по обложке">
 </p>
 
 <p align="center">
   <a href="README.md">English</a> · <b>Русский</b>
-  <br>
-  <a href="https://darkwhitezero.github.io/hyperpop-2021/"><b>Открыть сайт →</b></a>
 </p>
-
-Статичная страница, которая за один скролл объясняет, чем был русский гиперпоп в 2021 году:
-шесть релизов сезона, эстетика распада и перегруженного звука, и цифры прослушиваний рядом с каждой обложкой.
-
-Без фреймворков, без сборки, без зависимостей — `index.html`, `style.css`, `script.js`.
-
-## // ГЕРОИ
-
-Шесть релизов, которые фиксируют посыл и темп сезона. Каждая карточка — обложка, теги, короткий разбор
-и число прослушиваний; клик по обложке открывает трек в Spotify.
-
 <p align="center">
-  <img src="./assets/readme/site-releases.webp" width="100%"
-       alt="Сетка из шести карточек релизов с обложками, тегами и счётчиками прослушиваний">
+  <a href="https://darkwhitezero.github.io/hyperpop-2021/"><b>Открыть сайт ↗</b></a>　·　<a href="https://darkwhitezero.github.io/hyperpop-2021/#quiz"><b>Пройти викторину ↗</b></a>
 </p>
 
-| Релиз | Теги | Прослушивания |
-| --- | --- | ---: |
-| [LXNER feat. WENARO — Лёд](https://open.spotify.com/track/7CMV5bdIXxN4SB0W6wzHDW) | `#hyperpop` `#electropop` | 41 817 402 |
-| [RIZZA — Плачь](https://open.spotify.com/track/3yCKABoZU3FVFuyVBc5VlM) | `#emopop` `#hyperpop` | 35 931 065 |
-| [QUIIZZZMEOW — Aomine Daiki](https://open.spotify.com/track/37yN0KkJCQ1d9vlxEjbBlX) | `#animecore` `#hyperpop` | 29 993 577 |
-| [SQWORE — Eve](https://open.spotify.com/album/2NGJydCluoYwOcMIMgaHYC)¹ | `#hyperpop` `#emohyperpop` | 17 886 387 |
-| [TREEPSIDE — USB (17 SEVENTEEN Remix)](https://open.spotify.com/track/2feVO08HAtBx0zBqlyOGGO) | `#remix` `#hyperpop` | 6 425 083 |
-| [17 SEVENTEEN — Две тысячи семнадцатый](https://open.spotify.com/album/3fqHBhY9PAiGj9gGuxPDRo)¹ | `#hyperpop` `#glitchpop` | 5 960 671 |
+Я собрал музыку, которую слушал в 2021 году, и сделал из неё игру. Попробуй узнать десять треков русского гиперпопа по размытым обложкам. С каждой секундой картинка становится чётче.
 
-Цифры на 19 октября 2026 года, из [`assets/data/playcounts.json`](assets/data/playcounts.json).
-Этот файл раз в сутки обновляет GitHub Actions, поэтому живые значения смотрите на
-[сайте](https://darkwhitezero.github.io/hyperpop-2021/).
+![Первый вопрос игры с таймером, сложностью и четырьмя вариантами ответа](assets/readme/site-quiz.webp)
 
-<sub>¹ Для карточек альбомов сайт показывает прослушивания одного трека: «Звезда упала» у SQWORE и «Сердце» у 17 SEVENTEEN.</sub>
+После игры нажми **«Поделиться результатами»**. Скачается PNG размером 1080 × 600 со званием и счётом этой попытки. Отправь картинку другу, чтобы он открыл игру по QR-коду и попробовал побить твой результат.
 
-## // ДАННЫЕ
+![Карточка за девять верных ответов со званием «Старожил сцены»](assets/readme/result-9.png)
 
-Мини-срез по подборке. Значения по умолчанию зашиты в разметку (`data-count`). При загрузке `script.js`
-подтягивает `assets/data/playcounts.json`, пересчитывает сумму и среднее и досчитывает их анимацией,
-когда блок попадает в зону видимости.
+## История и музыка
 
-<p align="center">
-  <img src="./assets/readme/site-stats.webp" width="100%"
-       alt="Блок «Данные»: число артистов, суммарные стримы и среднее на релиз">
-</p>
+[Как гиперпоп добрался до России](https://darkwhitezero.github.io/hyperpop-2021/#history) — от экспериментов PC Music и 100 gecs до аниме-эдитов и эмо-рэпа. В каждом разделе истории есть ссылки на источники.
 
-| Артистов в подборке | Суммарные стримы | Среднее на релиз |
-| ---: | ---: | ---: |
-| 6 | 138 014 185 | 23 002 364 |
+В [подборке](https://darkwhitezero.github.io/hyperpop-2021/#artists) шесть релизов. Наведи курсор на обложку или нажми Tab, чтобы выбрать Spotify, VK Музыку, Яндекс Музыку или YouTube Music. На телефоне ссылки видны сразу. Для Eve я выбрал «Звезда упала», для «Две тысячи семнадцатый» — «Сердце». Доступность записи зависит от региона и аккаунта.
 
-<sub>На 19 октября 2026 года.</sub>
+<details>
+<summary>Главная страница, релизы и прослушивания в Spotify</summary>
 
-Источник карточек и цифр — [Spotify](https://open.spotify.com/). Число прослушиваний на сайте
-и в приложении может отличаться.
+![Главная страница с заголовком «Цифровые чувства»](assets/readme/site-hero.webp)
+![Шесть карточек с кнопками музыкальных сервисов](assets/readme/site-releases.webp)
+![Сумма и среднее число прослушиваний](assets/readme/site-stats.webp)
 
-## // ЗАПУСК
+</details>
 
-Сборки нет. Клонируйте и откройте `index.html` в браузере:
+## Правила игры
 
-```bash
-git clone https://github.com/darkwhitezero/hyperpop-2021.git
-```
+Каждая попытка перемешивает десять вопросов и четыре варианта ответа к каждому. На выбор есть **15 секунд**. После ответа или по истечении времени откроются обложка, название и исполнители.
 
-Если фоновое видео не стартует само (политики автоплея в Chrome), поднимите
-локальный сервер и зайдите на `http://localhost:8000`:
-
-```bash
-python -m http.server 8000
-```
-
-## // КАК УСТРОЕНО
-
-```text
-hyperpop-2021/
-├── index.html      # вся разметка: герой, карточки релизов, блок данных
-├── style.css       # токены, glass-компоненты, глитч и анимации
-├── script.js       # счётчики на IntersectionObserver + параллакс карточек
-├── assets/         # обложки релизов, фоновое видео и data/playcounts.json
-├── scripts/        # update-playcounts.mjs и список треков для него
-└── .github/        # workflow, который раз в сутки обновляет стримы
-```
-
-<p align="center">
-  <img src="./assets/readme/site-hero.webp" width="100%"
-       alt="Первый экран сайта: видеофон с CRT-обработкой, глитч-заголовок «Цифровые чувства» и кнопка «Погрузиться»">
-</p>
-
-Что делает страницу живой:
-
-- **Видеофон с CRT-обработкой** — `grayscale(60%) contrast(115%)` плюс scanline-оверлей поверх.
-- **Глитч-заголовок** — хроматическое смещение розовой и голубой тени по `:hover`.
-- **Glass-карточки** — `backdrop-filter: blur(12px)` на полупрозрачном тёмно-синем слое.
-- **Счётчики** — `IntersectionObserver` запускает `requestAnimationFrame`-досчёт при 50% видимости.
-- **Параллакс** — карточки наклоняются за курсором до 5° через `perspective + rotateX/rotateY`.
-- **Тикер и градиентный логотип** — бесконечные CSS-анимации без JS.
-
-Доступность и адаптив: сетка перестраивается в одну колонку на `max-width: 768px`, все ссылки
-и кнопки имеют `focus-visible`, а при `prefers-reduced-motion: reduce` анимации отключаются,
-и счётчики сразу показывают конечные значения.
-
-> [!NOTE]
-> `assets/background.mp4` весит ~49 МБ — клон репозитория получится тяжёлым.
-
-## // ДИЗАЙН-СИСТЕМА
-
-Токены объявлены в `:root` внутри [`style.css`](style.css).
-
-| Роль | Токен | Значение |
+| Верно | Звание | Звезда |
 | --- | --- | --- |
-| Фон страницы | `--bg-dark` | `#0a0f1f` |
-| Акцент / ссылки | `--neon-blue` | `#5bb9ff` |
-| Акцент / заголовки секций | `--neon-pink` | `#ff6aa7` |
-| Светлый акцент | `--neon-cyan` | `#9ad9ff` |
-| Стекло | `--glass-bg` | `rgba(12, 18, 34, 0.7)` |
-| Граница стекла | `--glass-border` | `rgba(255, 255, 255, 0.12)` |
-| Дисплейный шрифт | `--font-display` | Unbounded 700/900, italic uppercase |
-| Основной шрифт | `--font-main` | Montserrat 400/800 |
-| Технический шрифт | `--font-code` | JetBrains Mono, `letter-spacing: 0.12–0.2em` |
+| 0–3 | Новичок | — |
+| 4–6 | На разогреве | — |
+| 7 | В теме | Бронза |
+| 8 | На волне | Серебро |
+| 9 | Старожил сцены | Золото |
+| 10 | Легенда 2021 | [Голографическая](assets/readme/result-10.png) |
 
-Радиусы: `16px` — стеклянные блоки, `8px` — обложки, `999px` — пилюли и кнопки, `4–6px` — теги.
-Сетка фона — `32px`. Повторяющийся мотив — префикс `//` перед заголовками секций.
+Лучшая звезда хранится в `localStorage` этого браузера. Наведи на неё курсор, перейди к ней клавишей Tab или коснись её в шапке сайта. Escape закрывает подсказку.
 
-## // ЛИЦЕНЗИЯ
+## Локальный запуск
 
-[MIT](LICENSE). Обложки и музыка принадлежат правообладателям и использованы как иллюстрация сцены.
+HTML, CSS и JavaScript без сборки и зависимостей. Canvas рисует карточку прямо в браузере. При ограничении движения фон заменяется постером. Видео уменьшено с 49,2 до 22,76 МБ.
 
-<sub>Designed by <b>darkwhitezero</b> — 18.01.2026</sub>
+Открой `index.html` для просмотра с сохранёнными в HTML числами. Для загрузки обновлённых данных и проверки рекорда запусти из корня проекта локальный сервер и открой [localhost:8000](http://localhost:8000/).
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Для проверки проекта выполни `node --test` с Node.js 20 или новее.
+
+## Источники и лицензия
+
+GitHub Actions ежедневно проверяет прослушивания в Spotify для шести треков. Дата на сайте относится к [последнему полному набору данных](assets/data/playcounts.json).
+
+<details>
+<summary>Обложки и сложность вопросов</summary>
+
+Названия ведут на релизы в Apple Music, числа — на записи в Deezer. Для «Рядом» взята версия с MOONCHILD, для «Девочка-аниме» — обложка REVENGE. Версия nightcore входит в сингл internet l0ve.
+
+[Deezer Rank](https://beets.readthedocs.io/en/v2.1.0/plugins/deezer.html) отражает относительную популярность на 13 декабря 2026 года. По этому срезу нельзя судить о прослушиваниях в 2021 году. В [каталоге](js/quiz-data.js) хранится один срез для всех треков. Первые три по убыванию рейтинга получают уровень «Легко», следующие четыре — «Средне», последние три — «Сложно».
+
+| Трек · Apple Music | Deezer Rank |
+| --- | ---: |
+| [hyperpop luv](https://music.apple.com/us/album/hyperpop-luv/1889111902?i=1889111904) | [67161](https://api.deezer.com/track/3929113961) |
+| [internet l0ve nightcore](https://music.apple.com/us/album/internet-l0ve-nightcore/1581388388?i=1581388415) | [40992](https://api.deezer.com/track/1465767202) |
+| [memories remain](https://music.apple.com/us/album/memories-remain/1833561062?i=1833561065) | [18735](https://api.deezer.com/track/3510777341) |
+| [psiblades](https://music.apple.com/us/album/psiblades/1587901668?i=1587901670) | [164050](https://api.deezer.com/track/1509422502) |
+| [untitled](https://music.apple.com/us/album/untitled-single/1569176191) | [139500](https://api.deezer.com/track/1383937882) |
+| [Девочка-аниме](https://music.apple.com/us/album/%D0%B4%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B0-%D0%B0%D0%BD%D0%B8%D0%BC%D0%B5/1594888284?i=1594888285) | [99276](https://api.deezer.com/track/1555902892) |
+| [Жвачка](https://music.apple.com/us/album/%D0%B6%D0%B2%D0%B0%D1%87%D0%BA%D0%B0/1680696158?i=1680696417) | [9568](https://api.deezer.com/track/2222563337) |
+| [Конфетка](https://music.apple.com/us/album/%D0%BA%D0%BE%D0%BD%D1%84%D0%B5%D1%82%D0%BA%D0%B0/1680695064?i=1680695282) | [39574](https://api.deezer.com/track/2222562447) |
+| [Рядом](https://music.apple.com/us/album/%D1%80%D1%8F%D0%B4%D0%BE%D0%BC-feat-17-seventeen-hariki/1821329483?i=1821329488) | [2229](https://api.deezer.com/track/1421624392) |
+| [Холодное оружие](https://music.apple.com/us/album/%D1%85%D0%BE%D0%BB%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5-%D0%BE%D1%80%D1%83%D0%B6%D0%B8%D0%B5-single/1657187942) | [131587](https://api.deezer.com/track/2036010127) |
+
+</details>
+
+Код распространяется по [лицензии MIT](LICENSE). Музыка и обложки принадлежат правообладателям. Иконка GitHub взята из [Octicons](https://github.com/primer/octicons).
+
+<sub>Designed by <b>darkwhitezero</b> // 13.12.2026</sub>
