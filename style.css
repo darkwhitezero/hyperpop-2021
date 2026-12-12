@@ -68,11 +68,7 @@ body::after {
     min-height: 100%;
     object-fit: cover;
     filter: grayscale(60%) contrast(115%) saturate(120%); /* Эффект старого монитора */
-    transition: opacity 1s ease;
-}
 
-.video-bg video.is-fading {
-    opacity: 0;
 }
 
 .overlay {
@@ -531,7 +527,7 @@ h1.glitch-large {
     opacity: 0.6;
 }
 
-/* Glitch Animation Keyframes */
+/* Цветовое смещение заголовка при наведении */
 @keyframes glitch {
     0% { text-shadow: 2px 2px var(--neon-pink), -2px -2px var(--neon-blue); }
     25% { text-shadow: -2px 2px var(--neon-pink), 2px -2px var(--neon-blue); }
@@ -540,7 +536,7 @@ h1.glitch-large {
     100% { text-shadow: 2px 2px var(--neon-pink), -2px -2px var(--neon-blue); }
 }
 
-.glitch:hover, .glitch-large:hover {
+.glitch-large:hover {
     animation: glitch 0.3s infinite;
 }
 
@@ -579,7 +575,7 @@ h1.glitch-large {
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .glitch:hover, .glitch-large:hover { animation: none; }
+    .glitch-large:hover { animation: none; }
     .ticker-track { animation: none; }
     .logo { animation: none; }
     .artist-card { transition: none; }
@@ -594,3 +590,5 @@ footer {
     font-family: var(--font-code);
     border-top: 1px solid #222;
 }
+
+.footer-note { font-size: 0.8rem; color: #c4cee6; }

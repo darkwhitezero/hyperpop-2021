@@ -21,10 +21,9 @@ test('Шесть карточек и все локальные ресурсы д
 test('Каждому треку из конфигурации соответствует счётчик Spotify', () => {
     assert.equal(new Set(config.map(item => item.trackId)).size, 6);
     for (const { trackId } of config) {
-        const { name, playcount } = published.tracks[trackId];
+        const { playcount } = published.tracks[trackId];
         assert.ok(Number.isSafeInteger(playcount) && playcount >= 0);
-        assert.ok(html.includes('data-spotify-track-id="' + trackId + '"') ||
-                  html.includes('data-spotify-track-name="' + name + '"'));
+        assert.ok(html.includes('data-spotify-track-id="' + trackId + '"'));
     }
 });
 
@@ -71,4 +70,10 @@ test('При недоступности JSON остаются исходные �
     assert.deepEqual(await renderCounters(null), {
         counts: [1, 2, 3, 4, 5, 6], total: 21, average: 4, date: '',
     });
+});
+
+test('Частичный ответ не подменяет отдельные значения и дату', async () => {
+    const data = structuredClone(published);
+    delete data.tracks[config[0].trackId];
+    assert.deepEqual(await renderCounters(data), await renderCounters(null));
 });
