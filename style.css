@@ -85,7 +85,7 @@ body::after {
 }
 
 .video-caption {
-    position: fixed;
+    position: absolute;
     bottom: 1rem;
     padding: 5px 10px;
     border-radius: 8px;
@@ -242,13 +242,15 @@ main {
 }
 
 .hero {
-    height: 80vh;
+    position: relative;
+    min-height: 80vh;
+    padding-block: 4rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 0 5%;
+    padding-inline: 5%;
     gap: 1rem;
 }
 
@@ -475,11 +477,12 @@ section[id] { scroll-margin-top: 8rem; }
 }
 
 .artist-card {
+    display: flex;
+    flex-direction: column;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .artist-card:hover {
-    transform: translateY(-10px);
     border-color: var(--neon-blue);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(91, 185, 255, 0.2);
 }
@@ -575,6 +578,12 @@ a.platform:is(:hover, :focus-visible) {
     color: var(--neon-pink);
 }
 
+.info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 .info h3 {
     font-size: clamp(1.25rem, 2.2vw, 2rem);
     margin-bottom: 0.5rem;
@@ -589,6 +598,7 @@ a.platform:is(:hover, :focus-visible) {
 }
 
 .stats-row {
+    margin-top: auto;
     border-top: 1px solid rgba(255,255,255,0.1);
     padding-top: 1rem;
     display: flex;
@@ -614,6 +624,7 @@ a.platform:is(:hover, :focus-visible) {
 
 #quiz-title { color: var(--neon-pink); margin-bottom: 1.4rem; }
 
+/* display: grid у вступления иначе перекроет стандартное правило браузера для hidden. */
 .quiz-intro[hidden] { display: none; }
 
 .quiz-intro, .quiz-play {
@@ -856,7 +867,7 @@ a.platform:is(:hover, :focus-visible) {
     .artists-grid { grid-template-columns: 1fr; padding: 0 5% 5rem 5%; }
     .section-head { padding: 0 5% 2rem 5%; }
     .stats-section { padding: 0 5% 5rem 5%; }
-    .hero { height: auto; padding-top: 3rem; padding-bottom: 3rem; }
+    .hero { min-height: auto; padding-top: 3rem; padding-bottom: 3rem; }
     .video-caption { display: none; }
     .glass { padding: 1.15rem; }
     .content-block { width: 90%; }
@@ -874,7 +885,7 @@ a.platform:is(:hover, :focus-visible) {
     .glitch-large:hover { animation: none; }
     .ticker-track { animation: none; }
     .logo { animation: none; }
-    .artist-card { transition: none; }
+    .artist-card, .platforms, .platform { transition: none; }
     .album-cover { transition: none; }
     .overlay { animation: none; }
 }
