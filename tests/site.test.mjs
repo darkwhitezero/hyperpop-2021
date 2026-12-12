@@ -13,7 +13,7 @@ test('Шесть карточек и все локальные ресурсы д
     for (const [, path] of html.matchAll(/src="([^"]+)"/g)) {
         assert.ok(existsSync(path), path);
     }
-    for (const anchor of ['about', 'artists', 'stats']) {
+    for (const anchor of ['about', 'history', 'artists', 'stats']) {
         assert.ok(html.includes('id="' + anchor + '"'));
     }
 });
