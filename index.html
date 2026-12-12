@@ -28,18 +28,17 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        #site-analytics-settings { display: block; margin: .75rem auto 1rem; }
+        .site-analytics { width: min(100%, 24rem); margin: 1rem auto 0; }
+        #site-analytics-settings { display: block; margin-inline: auto; }
         #site-analytics-choice[hidden] { display: none; }
         #site-analytics-choice {
             box-sizing: border-box;
-            position: fixed; z-index: 10000;
-            inset-inline-end: max(1rem, env(safe-area-inset-right));
-            inset-block-end: max(1rem, env(safe-area-inset-bottom));
-            width: min(24rem, calc(100% - 2rem)); max-height: 65vh; overflow: auto;
+            margin-top: .75rem; text-align: start;
             padding: 1rem; border: 1px solid #596277; border-radius: .75rem;
             background: #171b24; color: #fff; box-shadow: 0 .4rem 1.5rem #0005;
             font: .9rem/1.45 system-ui, sans-serif;
         }
+        #site-analytics-choice strong { font-weight: 700; }
         #site-analytics-choice p { margin: .4rem 0 .75rem; color: inherit; }
         #site-analytics-choice .site-analytics-actions {
             display: flex; flex-wrap: wrap; gap: .5rem;
@@ -416,6 +415,19 @@
             <span>// 13.12.2026</span>
         </p>
         <p class="footer-note">Источники — в разделах «История» и «Данные».</p>
+        <div class="site-analytics">
+            <button id="site-analytics-settings" type="button" aria-controls="site-analytics-choice" aria-expanded="false">
+                Настройки статистики
+            </button>
+            <aside id="site-analytics-choice" aria-label="Статистика посещений" hidden>
+                <strong>Статистика посещений</strong>
+                <p>Разрешить Google Analytics считать просмотры и источники переходов? Без согласия счётчик не включится. Выбор можно изменить здесь.</p>
+                <div class="site-analytics-actions">
+                    <button type="button" id="site-analytics-no">Отклонить</button>
+                    <button type="button" id="site-analytics-yes">Разрешить</button>
+                </div>
+            </aside>
+        </div>
     </footer>
 
     <script defer src="script.js"></script>
@@ -423,18 +435,6 @@
     <script defer src="js/quiz-logic.js"></script>
     <script defer src="js/result-card.js"></script>
     <script defer src="js/quiz-ui.js"></script>
-
-    <button id="site-analytics-settings" type="button" aria-controls="site-analytics-choice" aria-expanded="false">
-        Настройки статистики
-    </button>
-    <aside id="site-analytics-choice" aria-label="Статистика посещений" hidden>
-        <strong>Статистика посещений</strong>
-        <p>Разрешить Google Analytics считать просмотры и источники переходов? Без согласия счётчик не включится. Выбор можно изменить внизу страницы.</p>
-        <div class="site-analytics-actions">
-            <button type="button" id="site-analytics-no">Отклонить</button>
-            <button type="button" id="site-analytics-yes">Разрешить</button>
-        </div>
-    </aside>
     <script>
     (() => {
         'use strict';
