@@ -900,6 +900,11 @@ a.platform:is(:hover, :focus-visible) {
     .overlay { animation: none; }
 }
 
+/* На самых узких экранах навигация в шапке занимает две строки. */
+@media (max-width: 350px) {
+    section[id] { scroll-margin-top: 8.75rem; }
+}
+
 footer {
     text-align: center;
     padding: 2rem;
@@ -919,4 +924,4 @@ footer {
 .credit a { min-height: 44px; color: inherit; text-decoration: none; }
 .credit a:hover, .credit a:focus-visible { color: var(--neon-blue); }
 
-.footer-note { font-size: 0.8rem; color: #c4cee6; }
+.footer-note { margin-top: 0.5rem; font-size: 0.8rem; color: #c4cee6; }
