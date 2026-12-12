@@ -10,10 +10,11 @@ test('Десять разных треков, обложек и проверяе
     assert.equal(tracks.length, 10);
     assert.equal(new Set(tracks.map(track => track.title)).size, 10);
     assert.equal(new Set(tracks.map(track => track.cover)).size, 10);
+    assert.equal(new Set(tracks.map(track => track.deezerId)).size, 10);
     for (const track of tracks) {
         assert.ok(track.artists && existsSync('assets/covers/' + track.cover));
         assert.ok(Number.isInteger(track.rank) && track.rank > 0);
-        assert.ok(read('assets/covers/SOURCES.md').includes('| ' + track.rank + ' |'));
+        assert.ok(Number.isSafeInteger(track.deezerId) && track.deezerId > 0);
     }
 });
 

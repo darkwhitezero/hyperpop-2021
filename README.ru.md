@@ -11,8 +11,6 @@
 
 Одностраничный сайт о русскоязычной волне гиперпопа 2021 года. В «Истории» собраны материалы о PC Music, 100 gecs, TikTok и местной сцене. В «Героях» можно послушать шесть треков, а в игре — узнать десять других по размытым обложкам.
 
-[Памятка для защиты](docs/defense.md) · [Аудит проекта](docs/audit.md) · [Источники обложек и сложности](assets/covers/SOURCES.md)
-
 ## // ЗАПУСК
 
 Сайт работает без сборки и установки пакетов. Откройте `index.html` или выполните из корня проекта команду и перейдите на [localhost:8000](http://localhost:8000/).
@@ -82,6 +80,28 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Радиусы — `16px` — стеклянные блоки, `8px` — обложки, `999px` — пилюли и кнопки, `4–6px` — теги.
 Сетка фона — `32px`. Повторяющийся мотив — префикс `//` перед заголовками секций.
+
+<details>
+<summary>Обложки и сложность вопросов</summary>
+
+Названия ведут на релизы в Apple Music, числа — на записи в Deezer. Для «Рядом» взята версия с MOONCHILD, для «Девочка-аниме» — обложка REVENGE. Версия nightcore входит в сингл internet l0ve.
+
+[Deezer Rank](https://beets.readthedocs.io/en/v2.1.0/plugins/deezer.html) отражает относительную популярность на 13 декабря 2026 года. По этому срезу нельзя судить о прослушиваниях в 2021 году. В [каталоге](js/quiz-data.js) хранится один срез для всех треков. Первые три по убыванию рейтинга получают уровень «Легко», следующие четыре — «Средне», последние три — «Сложно».
+
+| Трек · Apple Music | Deezer Rank |
+| --- | ---: |
+| [hyperpop luv](https://music.apple.com/us/album/hyperpop-luv/1889111902?i=1889111904) | [67161](https://api.deezer.com/track/3929113961) |
+| [internet l0ve nightcore](https://music.apple.com/us/album/internet-l0ve-nightcore/1581388388?i=1581388415) | [40992](https://api.deezer.com/track/1465767202) |
+| [memories remain](https://music.apple.com/us/album/memories-remain/1833561062?i=1833561065) | [18735](https://api.deezer.com/track/3510777341) |
+| [psiblades](https://music.apple.com/us/album/psiblades/1587901668?i=1587901670) | [164050](https://api.deezer.com/track/1509422502) |
+| [untitled](https://music.apple.com/us/album/untitled-single/1569176191) | [139500](https://api.deezer.com/track/1383937882) |
+| [Девочка-аниме](https://music.apple.com/us/album/%D0%B4%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B0-%D0%B0%D0%BD%D0%B8%D0%BC%D0%B5/1594888284?i=1594888285) | [99276](https://api.deezer.com/track/1555902892) |
+| [Жвачка](https://music.apple.com/us/album/%D0%B6%D0%B2%D0%B0%D1%87%D0%BA%D0%B0/1680696158?i=1680696417) | [9568](https://api.deezer.com/track/2222563337) |
+| [Конфетка](https://music.apple.com/us/album/%D0%BA%D0%BE%D0%BD%D1%84%D0%B5%D1%82%D0%BA%D0%B0/1680695064?i=1680695282) | [39574](https://api.deezer.com/track/2222562447) |
+| [Рядом](https://music.apple.com/us/album/%D1%80%D1%8F%D0%B4%D0%BE%D0%BC-feat-17-seventeen-hariki/1821329483?i=1821329488) | [2229](https://api.deezer.com/track/1421624392) |
+| [Холодное оружие](https://music.apple.com/us/album/%D1%85%D0%BE%D0%BB%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5-%D0%BE%D1%80%D1%83%D0%B6%D0%B8%D0%B5-single/1657187942) | [131587](https://api.deezer.com/track/2036010127) |
+
+</details>
 
 ## // ЛИЦЕНЗИЯ
 
