@@ -45,19 +45,28 @@ Every run shuffles ten questions and four choices per question. You have **15 se
 | 9 | Scene veteran | Gold |
 | 10 | Legend of 2021 | [Holographic](assets/readme/result-10.png) |
 
-Your best star stays in this browser’s `localStorage`. Hover, focus or tap the star in the header to see your record. Press Escape to dismiss the tooltip.
+The published edition keeps the best star in this browser’s `localStorage`. The local lab edition calculates an authenticated player’s star from the best saved PostgreSQL attempt. A guest’s achievement lasts only for the current game.
 
-## Run locally
+## Local lab edition
 
-HTML, CSS and JavaScript with no build step or dependencies. Canvas draws the card in your browser. Reduced motion replaces the background video with a still poster. The video went from 49.2 to 22.76 MB.
+The lab mode serves the existing frontend through Flask and stores authenticated attempts in PostgreSQL. It runs locally and does not change the published GitHub Pages site.
 
-Open `index.html` to use the counts saved in the HTML. To load updated data and test persistent awards, run a local server from the project directory and visit [localhost:8000](http://localhost:8000/).
+Copy `.env.example` to `.env`, set non-empty `POSTGRES_PASSWORD` and `FLASK_SECRET_KEY` values, then run:
 
-```sh
-python -m http.server 8000 --bind 127.0.0.1
+```powershell
+docker compose config --quiet
+docker compose up --build -d --wait
 ```
 
-Run `node --test` with Node.js 20 or newer to check the project.
+Open [http://localhost:8000/](http://localhost:8000/). `docker compose down` stops the services while the named PostgreSQL volume keeps saved attempts. Run `node --test` for the frontend tests and the following for PostgreSQL integration tests:
+
+```powershell
+docker compose -p hyperpop-lab-test up -d --wait db
+docker compose -p hyperpop-lab-test run --build --rm app python -m unittest discover -s tests -p test_api.py
+docker compose -p hyperpop-lab-test down
+```
+
+See [the Russian README](README.ru.md) for the defence flow, requirements, UML-style system and database diagrams, and screenshot checklist. SQL examples are in [docs/sql-examples.sql](docs/sql-examples.sql).
 
 ## Sources and license
 

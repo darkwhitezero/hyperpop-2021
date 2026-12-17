@@ -924,4 +924,68 @@ footer {
 .credit a { min-height: 44px; color: inherit; text-decoration: none; }
 .credit a:hover, .credit a:focus-visible { color: var(--neon-blue); }
 
+#account label { display: block; font-weight: 700; }
+#account small { display: block; color: var(--neon-cyan); }
+#account a, #quiz-account-link, #qr-destination a {
+    color: var(--neon-cyan);
+    text-underline-offset: 0.18em;
+}
+#quiz-account-link { align-self: center; }
+#account form:not([method="dialog"]) { max-width: 32rem; }
+#account input, #account textarea {
+    display: block;
+    width: 100%;
+    margin: 0.4rem 0;
+    padding: 0.65rem 0.75rem;
+    color: inherit;
+    background: #10152a;
+    border: 1px solid #7a8aa8;
+    border-radius: 0.4rem;
+    font: inherit;
+}
+#account textarea { resize: vertical; }
+#account form .quiz-actions, #account small + label { margin-top: 0.9rem; }
+#account-profile h3 { margin-top: 1.25rem; }
+.account-profile-row, .attempt-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+}
+.account-secondary {
+    padding: 0.55rem 0.85rem;
+    color: inherit;
+    background: #151d36;
+    border: 1px solid #8293af;
+    border-radius: 0.4rem;
+    font: inherit;
+    cursor: pointer;
+}
+.account-secondary:enabled:hover { color: var(--neon-cyan); border-color: currentColor; }
+#account :disabled, #quiz-save:disabled { opacity: 0.65; cursor: default; }
+#attempts-list { display: grid; gap: 0.75rem; margin: 0.7rem 0; padding: 0; list-style: none; }
+.attempt {
+    min-width: 0;
+    padding: 0.85rem;
+    background: rgba(15, 23, 45, 0.78);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.5rem;
+}
+.attempt-note { margin: 0.4rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.attempt-header time { font-size: 0.9rem; }
+#account-status:empty, #quiz-save-status:empty { display: none; }
+#account [data-error], #quiz-save-status[data-error] { color: #ffb1d5; }
+#attempt-confirm {
+    width: min(28rem, calc(100% - 2rem));
+    margin: auto;
+    padding: 1.15rem;
+    border: 1px solid #8293af;
+    border-radius: 0.65rem;
+    color: #f3f6ff;
+    background: #11182d;
+}
+#attempt-confirm h3 { margin: 0 0 1rem; }
+#attempt-confirm::backdrop { background: rgba(6, 9, 20, 0.8); }
+
 .footer-note { margin-top: 0.5rem; font-size: 0.8rem; color: #c4cee6; }

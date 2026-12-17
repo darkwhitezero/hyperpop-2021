@@ -1,0 +1,7 @@
+.git
+.env
+.venv
+__pycache__
+docs
+README.md
+README.ru.md

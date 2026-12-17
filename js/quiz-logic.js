@@ -22,42 +22,10 @@ function awardFor(score) {
     return Number.isInteger(score) ? awardNames[score] || null : null;
 }
 
-// Звание описывает одну попытку. Звезду и личный рекорд по-прежнему выдаём с семи.
+// Звание описывает одну попытку. Звезда доступна с семи правильных ответов.
 function describeResult(score, total) {
     const title = awardFor(score) || (score < 4 ? 'Новичок' : 'На разогреве');
     return { title, score, total, missed: total - score };
-}
-
-function createRecord(storage) {
-    const key = 'hyperpop2021.quiz.best.v1';
-    let best = 0;
-    let persistent = true;
-
-    function readBest() {
-        try {
-            const saved = Number(storage.getItem(key));
-            if (awardFor(saved)) best = Math.max(best, saved);
-        } catch {
-            // В приватном режиме доступ к хранилищу может быть заблокирован.
-            persistent = false;
-        }
-        return best;
-    }
-
-    function save(score) {
-        readBest();
-        if (awardFor(score) && score > best) {
-            best = score;
-            try {
-                storage.setItem(key, String(best));
-            } catch {
-                persistent = false;
-            }
-        }
-        return { best, persistent };
-    }
-
-    return { readBest, save };
 }
 
 function createQuestions(tracks) {
