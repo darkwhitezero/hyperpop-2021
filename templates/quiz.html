@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Угадай трек по обложке — HYPERPOP-2021{% endblock %}
+
+{% block content %}
+        <section id="quiz" class="glass" aria-labelledby="quiz-title">
+            <h1 id="quiz-title">// УГАДАЙ ТРЕК ПО ОБЛОЖКЕ</h1>
+            <div class="quiz-intro">
+                <div class="quiz-art" aria-hidden="true"><span>?</span></div>
+                <div>
+                    <h3 id="quiz-heading">Узнаешь обложку?</h3>
+                    <p id="quiz-summary" aria-live="polite">10 обложек, 4 варианта ответа и 15 секунд на каждый трек.
+                        Обложка постепенно проясняется. Успей выбрать название до конца отсчёта. За 7 верных ответов и больше получишь звезду в шапке сайта.</p>
+                    <div class="quiz-actions">
+                        <button class="quiz-action" type="button" id="quiz-start">Начать игру</button>
+                        <button class="quiz-action" type="button" id="quiz-share" hidden>Поделиться результатами</button>
+                        <button class="quiz-action" type="button" id="quiz-save" hidden>Сохранить попытку</button>
+                        <a id="quiz-account-link" href="#account" hidden></a>
+                    </div>
+                    <p class="quiz-note" id="quiz-save-status" role="status"></p>
+                    <p class="quiz-note" id="qr-destination" hidden>QR на карточке открывает <a href="https://darkwhitezero.github.io/hyperpop-2021/#quiz">публичный квиз</a>.</p>
+                    <p class="quiz-note" role="status">
+                        <span id="share-status"></span>
+                        <a id="save-card" target="_blank" rel="noopener" hidden>Открыть PNG для сохранения вручную</a>
+                    </p>
+                    <p class="quiz-note">Чем популярнее трек в подборке по Deezer Rank, тем легче вопрос. Срез от 13 декабря 2026 г.</p>
+                </div>
+            </div>
+            <div class="quiz-board" hidden>
+                <div class="quiz-status">
+                    <span id="question-number"></span>
+                    <span id="score"></span>
+                    <span id="countdown"></span>
+                </div>
+                <progress max="15000" value="15000" aria-label="Оставшееся время"></progress>
+                <div class="quiz-play">
+                    <div class="quiz-picture">
+                        <div class="mystery-cover"></div>
+                        <span id="difficulty"></span>
+                    </div>
+                    <div>
+                        <div class="answers" role="group" aria-label="Выберите название трека"></div>
+                        <p id="feedback" aria-live="polite"></p>
+                        <button class="quiz-action" type="button" id="quiz-next" hidden>Следующий трек</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {% include "account.html" %}
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="/js/quiz-data.js"></script>
+    <script defer src="/js/result-card.js"></script>
+    <script defer src="/js/account.js"></script>
+    <script defer src="/js/quiz-ui.js"></script>
+{% endblock %}

@@ -9,7 +9,7 @@ async function loadPlaycounts(counters) {
     if (window.location?.protocol === 'file:') return;
 
     try {
-        const response = await fetch('assets/data/playcounts.json', { cache: 'no-cache' });
+        const response = await fetch('/assets/data/playcounts.json', { cache: 'no-cache' });
         if (!response.ok) throw new Error('HTTP ' + response.status);
 
         const { tracks, updatedAt } = await response.json();

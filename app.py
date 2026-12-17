@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import psycopg
-from flask import Flask, jsonify, render_template_string, request, send_from_directory, session
+from flask import Flask, jsonify, render_template, request, send_from_directory, session
 from psycopg.conninfo import make_conninfo
 from psycopg.rows import dict_row
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -143,14 +143,21 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     def secure_headers(response):
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("Referrer-Policy", "same-origin")
-        if request.path == "/" or request.path.startswith("/api/"):
+        if request.path in {"/", "/history", "/history/", "/quiz", "/quiz/"} or request.path.startswith("/api/"):
             response.cache_control.no_store = True
         return response
 
     @app.get("/")
     def index():
-        template = (ROOT / "index.html").read_text(encoding="utf-8")
-        return render_template_string(template, account_bootstrap=bootstrap())
+        return render_template("index.html", account_bootstrap=bootstrap(), active_page="home")
+
+    @app.get("/history", strict_slashes=False)
+    def history():
+        return render_template("history.html", account_bootstrap=bootstrap(), active_page="history")
+
+    @app.get("/quiz", strict_slashes=False)
+    def quiz():
+        return render_template("quiz.html", account_bootstrap=bootstrap(), active_page="quiz")
 
     @app.get("/healthz")
     def healthcheck():

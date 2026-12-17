@@ -1,0 +1,51 @@
+        <section id="account" class="content-block glass" aria-labelledby="account-title">
+            <h2 id="account-title">// АККАУНТ</h2>
+            <form id="account-form" method="post">
+                <label for="account-login">Логин</label>
+                <input id="account-login" name="login" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_]{3,32}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="login-hint">
+                <small id="login-hint">3–32 латинские буквы, цифры или знак подчёркивания.</small>
+                <label for="account-password">Пароль</label>
+                <input id="account-password" name="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password">
+                <small>От 8 до 128 символов.</small>
+                <div class="quiz-actions">
+                    <button class="quiz-action" type="submit" id="account-submit">Войти</button>
+                    <button class="account-secondary" type="button" id="account-switch">Создать аккаунт</button>
+                </div>
+            </form>
+            <div id="account-profile" hidden>
+                <div class="account-profile-row">
+                    <p>Вы вошли как <strong id="account-name"></strong></p>
+                    <button class="account-secondary" type="button" id="account-logout">Выйти</button>
+                </div>
+                <h3>Мои попытки</h3>
+                <p class="quiz-note">Баллы присланы браузером. Можно изменить заметку или удалить попытку.</p>
+                <p id="attempts-empty" hidden>Сохранённых попыток пока нет. <a href="/quiz">Сыграть</a></p>
+                <ul id="attempts-list" aria-label="Сохранённые попытки"></ul>
+                <button class="account-secondary" id="attempts-retry" type="button" hidden>Повторить загрузку</button>
+            </div>
+            <p id="account-status" role="status"></p>
+            <template id="attempt-template">
+                <li class="attempt">
+                    <div class="attempt-header"><strong class="attempt-score"></strong><time></time></div>
+                    <p class="attempt-note"></p>
+                    <div class="quiz-actions">
+                        <button class="account-secondary attempt-edit" type="button">Изменить заметку</button>
+                        <button class="account-secondary attempt-delete" type="button">Удалить</button>
+                    </div>
+                    <form class="attempt-form" hidden>
+                        <label>Заметка <textarea name="note" rows="3" maxlength="500"></textarea></label>
+                        <div class="quiz-actions">
+                            <button class="quiz-action" type="submit">Сохранить заметку</button>
+                            <button class="account-secondary attempt-cancel" type="button">Отмена</button>
+                        </div>
+                    </form>
+                </li>
+            </template>
+            <dialog id="attempt-confirm" aria-labelledby="confirm-title">
+                <h3 id="confirm-title"></h3>
+                <form method="dialog" class="quiz-actions">
+                    <button class="account-secondary" value="cancel" autofocus>Отмена</button>
+                    <button class="quiz-action" id="confirm-action" value="confirm">Подтвердить</button>
+                </form>
+            </dialog>
+        </section>

@@ -4,14 +4,15 @@ import { readFileSync, existsSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const read = path => readFileSync(path, 'utf8');
-const html = read('index.html');
+const html = read('templates/index.html');
 const config = JSON.parse(read('scripts/tracks-config.json'));
 const published = JSON.parse(read('assets/data/playcounts.json'));
 
 test('Шесть карточек и все локальные ресурсы доступны', () => {
     assert.equal(html.match(/class="artist-card glass"/g).length, 6);
     for (const [, path] of html.matchAll(/src="([^"]+)"/g)) {
-        assert.ok(existsSync(path), path);
+        const localPath = path.replace(/^\//, '');
+        assert.ok(existsSync(localPath), localPath);
     }
     for (const anchor of ['about', 'history', 'artists', 'quiz', 'stats']) {
         assert.ok(html.includes('id="' + anchor + '"'));

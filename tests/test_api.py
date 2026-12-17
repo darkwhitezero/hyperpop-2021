@@ -132,3 +132,46 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(logged_out.status_code, 200)
         self.assertIsNone(logged_out.get_json()["user"])
         self.assertEqual(self.client.get("/api/attempts").status_code, 401)
+
+    def test_page_routes_keep_legacy_previews_and_load_only_needed_scripts(self):
+        pages = {
+            "/": ("history", "quiz", "script.js", "js/account.js"),
+            "/history": ("history", None, None, None),
+            "/quiz": (None, "quiz", "js/quiz-data.js", "js/quiz-ui.js"),
+        }
+        for path, (history_id, quiz_id, first_script, last_script) in pages.items():
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("no-store", response.headers["Cache-Control"])
+                markup = response.get_data(as_text=True)
+                self.assertIn('id="account-bootstrap"', markup)
+                self.assertNotIn("{{ account_bootstrap", markup)
+                if history_id:
+                    self.assertIn(f'id="{history_id}"', markup)
+                if quiz_id:
+                    self.assertIn(f'id="{quiz_id}"', markup)
+                if first_script:
+                    self.assertIn(f'src="/{first_script}"', markup)
+                if last_script:
+                    self.assertIn(f'src="/{last_script}"', markup)
+
+        home = self.client.get("/").get_data(as_text=True)
+        self.assertIn('href="/history"', home)
+        self.assertIn('href="/quiz"', home)
+        self.assertNotIn('src="/js/quiz-data.js"', home)
+        self.assertNotIn('src="/js/quiz-ui.js"', home)
+
+        history = self.client.get("/history").get_data(as_text=True)
+        self.assertNotIn('src="/script.js"', history)
+        self.assertNotIn('src="/js/quiz-data.js"', history)
+        self.assertNotIn('src="/js/quiz-ui.js"', history)
+
+        quiz = self.client.get("/quiz").get_data(as_text=True)
+        self.assertNotIn('src="/script.js"', quiz)
+        self.assertIn('src="/js/result-card.js"', quiz)
+
+        for path in ("/history/", "/quiz/"):
+            response = self.client.get(path, follow_redirects=False)
+            self.assertEqual(response.status_code, 200)
+            self.assertIn("no-store", response.headers["Cache-Control"])

@@ -4,7 +4,10 @@ import { readFileSync, existsSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const read = path => readFileSync(path, 'utf8');
-const html = read('index.html');
+const base = read('templates/base.html');
+const html = read('templates/index.html');
+const history = read('templates/history.html');
+const quiz = read('templates/quiz.html');
 const site = 'https://darkwhitezero.github.io/hyperpop-2021/';
 
 function checkPng(path, width, height) {
@@ -17,21 +20,36 @@ function checkPng(path, width, height) {
 
 test('Превью, основной адрес и навигация соответствуют странице', () => {
     assert.equal(html.match(/<h1\b/g).length, 1);
-    assert.ok(html.includes('rel="canonical" href="' + site + '"'));
-    const title = html.match(/<title>(.+)<\/title>/)[1];
-    const description = html.match(/name="description" content="(.+?)"/)[1];
+    assert.ok(base.includes('rel="canonical" href="' + site + '"'));
+    const title = base.match(/<title>\{% block title %}(.+?)\{% endblock %}<\/title>/)[1];
+    const description = base.match(/name="description" content="(.+?)"/)[1];
     for (const prefix of ['og', 'twitter']) {
         for (const [field, value] of Object.entries({ title, description, url: site, image: site + 'assets/social.png' })) {
-            assert.ok(html.includes(`"${prefix}:${field}" content="${value}"`), field);
+            assert.ok(base.includes(`"${prefix}:${field}" content="${value}"`), field);
         }
     }
     checkPng('assets/social.png', 1200, 630);
-    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
-        assert.ok(html.includes('id="' + id + '"'), id);
-    }
-    assert.match(html, /href="https:\/\/github.com\/darkwhitezero\/hyperpop-2021" target="_blank"/);
+    for (const id of ['history', 'quiz']) assert.ok(html.includes('id="' + id + '"'), id);
+    assert.match(html, /href="\/history"/);
+    assert.match(html, /href="\/quiz"/);
+    assert.match(base, /href="https:\/\/github.com\/darkwhitezero\/hyperpop-2021" target="_blank"/);
+    assert.match(history, /id="history"/);
+    assert.match(quiz, /id="quiz"/);
+    assert.match(quiz, /href="https:\/\/darkwhitezero\.github\.io\/hyperpop-2021\/#quiz"/);
     assert.equal(html.match(/Прослушивания в Spotify/g).length, 5);
     assert.doesNotMatch(html, /стримы Spotify|мы выбрали/i);
+});
+
+test('Полные страницы подключают только нужные скрипты', () => {
+    assert.match(base, /src="\/js\/quiz-logic\.js"[\s\S]*src="\/js\/award\.js"/);
+    assert.match(html, /src="\/script\.js"/);
+    assert.match(html, /src="\/js\/account\.js"/);
+    assert.doesNotMatch(html, /quiz-data|result-card|quiz-ui/);
+    assert.doesNotMatch(history, /script\.js|quiz-data|result-card|account\.js|quiz-ui/);
+    for (const script of ['quiz-data', 'result-card', 'account', 'quiz-ui']) {
+        assert.match(quiz, new RegExp('src="\\/js\\/' + script + '\\.js"'));
+    }
+    assert.doesNotMatch(quiz, /src="\/script\.js"/);
 });
 
 test('Оба README содержат источники рейтинга и ссылки на доступные файлы', () => {

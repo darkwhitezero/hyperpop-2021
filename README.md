@@ -58,7 +58,9 @@ docker compose config --quiet
 docker compose up --build -d --wait
 ```
 
-Open [http://localhost:8000/](http://localhost:8000/). `docker compose down` stops the services while the named PostgreSQL volume keeps saved attempts. Run `node --test` for the frontend tests and the following for PostgreSQL integration tests:
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The full timeline is at `/history` and the game is at `/quiz`. On the home page, `/#history` and `/#quiz` link to previews. The result card QR opens the published quiz. `docker compose down` stops the services while the named PostgreSQL volume keeps saved attempts.
+
+Run `node --test` for the frontend tests and the following for PostgreSQL integration tests:
 
 ```powershell
 docker compose -p hyperpop-lab-test up -d --wait db

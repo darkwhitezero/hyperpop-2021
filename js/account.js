@@ -22,7 +22,7 @@ const quizAccount = (() => {
     const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short' });
     const attemptsUrl = '/api/attempts';
 
-    let session = { user: null, bestScore: null };
+    let session = initialAccount;
     let registering = false;
     let busy = false;
     let playing = false;
@@ -43,6 +43,7 @@ const quizAccount = (() => {
     }
 
     function renderSave() {
+        if (!save) return;
         save.hidden = !(session.user && resultVisible && game);
         save.disabled = busy || Boolean(game?.saved);
         save.textContent = game?.saved ? 'Попытка сохранена' : 'Сохранить попытку';
@@ -230,13 +231,13 @@ const quizAccount = (() => {
             form.reset();
             setFormMode(false);
             renderSession();
-            announce(saveStatus, '');
+            if (saveStatus) announce(saveStatus, '');
             announce(status, 'Вы вышли из аккаунта.');
         })) login.focus();
     });
 
     retry.addEventListener('click', () => fetchHistory());
-    save.addEventListener('click', async () => {
+    save?.addEventListener('click', async () => {
         const result = game;
         if (!session.user || !resultVisible || !result || result.saved || busy) return;
         result.runId ??= crypto.randomUUID();
@@ -249,13 +250,6 @@ const quizAccount = (() => {
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-        const bootstrap = document.querySelector('#account-bootstrap').textContent.trim();
-        if (bootstrap.startsWith('{{')) {
-            setBusy(true);
-            announce(status, 'Для входа запустите учебный сервер.');
-            return;
-        }
-        session = JSON.parse(bootstrap);
         renderSession();
         if (session.user) fetchHistory();
     });

@@ -169,7 +169,7 @@ nav a {
     letter-spacing: 0.08em;
 }
 
-nav a:hover {
+nav a:hover, nav a[aria-current="page"] {
     color: var(--neon-pink);
     text-shadow: 0 0 10px var(--neon-pink);
 }
@@ -240,6 +240,8 @@ main {
     position: relative;
     z-index: 1;
 }
+
+.detail-page { padding-top: clamp(1.25rem, 4vw, 3rem); }
 
 .hero {
     position: relative;
@@ -352,7 +354,7 @@ h1.glitch-large {
     margin: 0 auto 4rem auto;
 }
 
-.content-block h2 {
+.content-block h2, .content-block .page-title {
     color: var(--neon-pink);
     font-family: var(--font-code);
     margin-bottom: 1rem;
@@ -360,6 +362,13 @@ h1.glitch-large {
 
 .content-block p {
     line-height: 1.6;
+}
+
+.section-preview a {
+    display: inline-block;
+    margin-top: 0.8rem;
+    color: var(--neon-cyan);
+    text-underline-offset: 0.18em;
 }
 
 .genre-tags {
@@ -622,7 +631,7 @@ a.platform:is(:hover, :focus-visible) {
     font-family: var(--font-code);
 }
 
-#quiz-title { color: var(--neon-pink); margin-bottom: 1.4rem; }
+#quiz-title { color: var(--neon-pink); font-size: 1.5rem; margin-bottom: 1.4rem; }
 
 /* display: grid у вступления иначе перекроет стандартное правило браузера для hidden. */
 .quiz-intro[hidden] { display: none; }

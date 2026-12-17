@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Русский гиперпоп 2021 — история, исполнители и игра «Угадай трек»{% endblock %}</title>
+    <meta name="description" content="Русский гиперпоп 2021 года. История жанра, Sqwore, 17 SEVENTEEN, rizza, TREEPSIDE и другие исполнители. Попробуй угадать 10 треков по размытым обложкам.">
+    <link rel="canonical" href="https://darkwhitezero.github.io/hyperpop-2021/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:url" content="https://darkwhitezero.github.io/hyperpop-2021/">
+    <meta property="og:title" content="Русский гиперпоп 2021 — история, исполнители и игра «Угадай трек»">
+    <meta property="og:description" content="Русский гиперпоп 2021 года. История жанра, Sqwore, 17 SEVENTEEN, rizza, TREEPSIDE и другие исполнители. Попробуй угадать 10 треков по размытым обложкам.">
+    <meta property="og:image" content="https://darkwhitezero.github.io/hyperpop-2021/assets/social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HYPERPOP-2021. Угадай трек по обложке за 15 секунд">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://darkwhitezero.github.io/hyperpop-2021/">
+    <meta name="twitter:title" content="Русский гиперпоп 2021 — история, исполнители и игра «Угадай трек»">
+    <meta name="twitter:description" content="Русский гиперпоп 2021 года. История жанра, Sqwore, 17 SEVENTEEN, rizza, TREEPSIDE и другие исполнители. Попробуй угадать 10 треков по размытым обложкам.">
+    <meta name="twitter:image" content="https://darkwhitezero.github.io/hyperpop-2021/assets/social.png">
+    <meta name="twitter:image:alt" content="HYPERPOP-2021. Угадай трек по обложке за 15 секунд">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Montserrat:wght@400;800&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="/assets/disc.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        .site-analytics { width: min(100%, 24rem); margin: 1rem auto 0; }
+        #site-analytics-settings { display: block; margin-inline: auto; }
+        #site-analytics-choice[hidden] { display: none; }
+        #site-analytics-choice {
+            box-sizing: border-box;
+            margin-top: .75rem; text-align: start;
+            padding: 1rem; border: 1px solid #596277; border-radius: .75rem;
+            background: #171b24; color: #fff; box-shadow: 0 .4rem 1.5rem #0005;
+            font: .9rem/1.45 system-ui, sans-serif;
+        }
+        #site-analytics-choice strong { font-weight: 700; }
+        #site-analytics-choice p { margin: .4rem 0 .75rem; color: inherit; }
+        #site-analytics-choice .site-analytics-actions {
+            display: flex; flex-wrap: wrap; gap: .5rem;
+        }
+        #site-analytics-choice button, #site-analytics-settings {
+            cursor: pointer; min-height: 2.75rem; padding: .4rem .8rem;
+            border: 1px solid #77839c; border-radius: .4rem;
+            background: #242a37; color: #fff; font: .875rem system-ui, sans-serif;
+        }
+        #site-analytics-choice button:focus-visible, #site-analytics-settings:focus-visible {
+            outline: 2px solid #9deafe; outline-offset: 3px;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <div class="video-bg" aria-hidden="true">
+        <video id="bg-video" poster="/assets/poster.webp" preload="none" autoplay muted loop playsinline>
+            <source src="/assets/background.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+        </video>
+        <div class="overlay"></div>
+    </div>
+
+    <header>
+        <div class="brand">
+            <a class="logo" href="/#top">HYPERPOP-2021</a>
+            <div class="award" id="award" hidden>
+                <button id="award-button" type="button" aria-controls="award-tip" aria-expanded="false">
+                    <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="holo" x2="1" y2="1">
+                                <stop stop-color="#6ffff0"/>
+                                <stop offset=".35" stop-color="#9ad9ff"/>
+                                <stop offset=".6" stop-color="#ff97de"/>
+                                <stop offset="1" stop-color="#ffe399"/>
+                            </linearGradient>
+                        </defs>
+                        <path class="award-star" d="M20 2 25.5 13 38 15 29 24 31 37 20 31 9 37 11 24 2 15 14.5 13Z"/>
+                        <path fill="#161c38" d="M20 12 22 19 28 20 22 22 20 28 18 22 12 20 18 19Z"/>
+                    </svg>
+                </button>
+                <span id="award-tip" hidden></span>
+            </div>
+        </div>
+        <nav>
+            <a href="/#about">О жанре</a>
+            <a href="/history"{% if active_page == "history" %} aria-current="page"{% endif %}>История</a>
+            <a href="/#artists">Герои</a>
+            <a href="/quiz"{% if active_page == "quiz" %} aria-current="page"{% endif %}>Игра</a>
+            <a href="/#stats">Данные</a>
+            <a href="{{ '/#account' if active_page == 'history' else '#account' }}">Аккаунт</a>
+        </nav>
+    </header>
+
+    <main{% if active_page != "home" %} class="detail-page"{% endif %}>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p class="credit">DESIGNED BY
+            <a href="https://github.com/darkwhitezero/hyperpop-2021" target="_blank" rel="noopener noreferrer"
+               title="Исходный код на GitHub" aria-label="darkwhitezero — исходный код на GitHub">
+                DARKWHITEZERO
+                <!-- GitHub Octicons, mark-github-16 -->
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+                </svg>
+            </a>
+            <span>// 13.12.2026</span>
+        </p>
+        <p class="footer-note">Источники — в разделах «История» и «Данные».</p>
+        <div class="site-analytics">
+            <button id="site-analytics-settings" type="button" aria-controls="site-analytics-choice" aria-expanded="false">
+                Настройки статистики
+            </button>
+            <aside id="site-analytics-choice" aria-label="Статистика посещений" hidden>
+                <strong>Статистика посещений</strong>
+                <p>Разрешить Google Analytics считать просмотры и источники переходов? Без согласия счётчик не включится. Выбор можно изменить здесь.</p>
+                <div class="site-analytics-actions">
+                    <button type="button" id="site-analytics-no">Отклонить</button>
+                    <button type="button" id="site-analytics-yes">Разрешить</button>
+                </div>
+            </aside>
+        </div>
+    </footer>
+
+    <script type="application/json" id="account-bootstrap">{{ account_bootstrap | tojson }}</script>
+    <script defer src="/js/quiz-logic.js"></script>
+    <script defer src="/js/award.js"></script>
+    {% block scripts %}{% endblock %}
+    <script>
+    (() => {
+        'use strict';
+        const id = 'G-3YT8H4GSPD';
+        const cookiePath = '/hyperpop-2021/';
+        const cookiePrefix = 'hp2021';
+        const key = 'site-analytics-choice:hyperpop-2021:v1';
+        const settings = document.getElementById('site-analytics-settings');
+        const panel = document.getElementById('site-analytics-choice');
+        const reject = document.getElementById('site-analytics-no');
+        const accept = document.getElementById('site-analytics-yes');
+        let choice;
+        let loaded = false;
+        let openedFromSettings = false;
+        try { choice = localStorage.getItem(key); } catch { /* Storage may be blocked. */ }
+
+        const show = (visible) => {
+            panel.hidden = !visible;
+            settings.setAttribute('aria-expanded', String(visible));
+        };
+
+        // Keep only normal campaign labels. Never include a fragment, a form value,
+        // other query parameters, or the referring page's path or query.
+        function locations() {
+            const source = new URL(location.href);
+            const page = new URL(location.origin + location.pathname);
+            for (const name of ['utm_source', 'utm_medium', 'utm_campaign']) {
+                const value = source.searchParams.get(name);
+                if (value && /^[a-z0-9][a-z0-9_.-]{0,62}$/i.test(value)) page.searchParams.set(name, value);
+            }
+            let referrer = '';
+            try {
+                const ref = new URL(document.referrer);
+                if (ref.protocol === 'https:' || ref.protocol === 'http:') referrer = ref.origin + '/';
+            } catch { /* A direct visit has no referrer. */ }
+            return { page_location: page.href, page_referrer: referrer };
+        }
+
+        function enable() {
+            window['ga-disable-' + id] = false;
+            if (loaded) return;
+            loaded = true;
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { window.dataLayer.push(arguments); }
+            gtag('consent', 'default', {
+                analytics_storage: 'denied', ad_storage: 'denied',
+                ad_user_data: 'denied', ad_personalization: 'denied'
+            });
+            gtag('consent', 'update', { analytics_storage: 'granted' });
+            gtag('js', new Date());
+            gtag('config', id, {
+                ...locations(), cookie_path: cookiePath,
+                cookie_prefix: cookiePrefix, cookie_domain: 'none',
+                allow_google_signals: false, allow_ad_personalization_signals: false
+            });
+            const tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+            document.head.appendChild(tag);
+        }
+
+        function disable() {
+            window['ga-disable-' + id] = true;
+            for (const cookie of document.cookie.split(';')) {
+                const name = cookie.trim().split('=')[0];
+                if (name.startsWith(cookiePrefix + '_')) {
+                    document.cookie = name + '=; Max-Age=0; Path=' + cookiePath + '; Secure; SameSite=Lax';
+                }
+            }
+        }
+
+        function save(value) {
+            choice = value;
+            try { localStorage.setItem(key, value); } catch { /* Choice still applies in this page. */ }
+            if (value === 'allow') enable();
+            else disable();
+            show(false);
+            if (openedFromSettings) settings.focus();
+            openedFromSettings = false;
+        }
+
+        settings.addEventListener('click', () => {
+            openedFromSettings = panel.hidden;
+            show(panel.hidden);
+            if (openedFromSettings) reject.focus();
+        });
+        reject.addEventListener('click', () => save('deny'));
+        accept.addEventListener('click', () => save('allow'));
+        if (choice === 'allow') enable();
+        else if (choice === 'deny') disable();
+        else show(true);
+    })();
+    </script>
+</body>
+</html>
