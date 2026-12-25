@@ -1,0 +1,14 @@
+FROM python:3.14-slim
+
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt gunicorn==27.0.1
+COPY app.py render_start.py script.js style.css ./
+COPY assets ./assets
+COPY js ./js
+COPY templates ./templates
+COPY db/init.sql ./db/init.sql
+
+ENV PYTHONUNBUFFERED=1
+EXPOSE 10000
+CMD ["python", "render_start.py"]
