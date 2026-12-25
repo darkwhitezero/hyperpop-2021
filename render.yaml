@@ -1,0 +1,28 @@
+# Temporary university demonstration. No paid resources or external DB access.
+services:
+  - type: web
+    name: hyperpop-2021-university
+    runtime: docker
+    region: frankfurt
+    plan: free
+    branch: university-defense-render
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hyperpop-2021-university-db
+          property: connectionString
+
+databases:
+  - name: hyperpop-2021-university-db
+    region: frankfurt
+    plan: free
+    postgresMajorVersion: "17"
+    databaseName: hyperpop
+    user: hyperpop
+    ipAllowList: []
